@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elvis Lee Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a game developer's personal site, calm and confident
+   IDEA a game's title screen and level select: pixel lettering, dark stage, your own sprites as the hero
+   PICTURE the animated pixel character, then the fish tank screenshots carrying the case study
+   COLOUR sketchbook paper #F3EFE8, white cards, graphite ink #22262B, deep teal #1F7A8C accent
+   TYPE Pixelify Sans for names and titles, Rubik for reading
+   LAYOUT home: wide hero picture with name on its quiet side, then games, art, about; case study: one reading column with wide image rows */
+:root{color-scheme:light;--bg:#F3EFE8;--panel:#FFFFFF;--line:#DDD6CA;--ink:#22262B;--soft:#646A70;--teal:#1F7A8C;--red:#E4572E}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Rubik,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--teal)}
+h1,h2,h3{font-family:"Pixelify Sans",Rubik,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.hc{position:relative;display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--panel);text-decoration:none;color:#fff;transition:transform .15s,box-shadow .15s}
+.hc:hover,.hc:focus-visible,.hc:focus-within{transform:translateY(-3px);box-shadow:0 10px 22px rgba(34,38,43,.18)}
+.hc .ov{position:absolute;inset:auto 0 0 0;padding:36px 14px 12px;background:linear-gradient(transparent,rgba(16,18,22,.88) 55%);display:flex;flex-direction:column;gap:2px;opacity:0;transform:translateY(8px);transition:opacity .15s,transform .15s;pointer-events:none}
+.hc:hover .ov,.hc:focus-visible .ov,.hc:focus-within .ov{opacity:1;transform:none}
+.hc .ov b{font:500 20px "Pixelify Sans",Rubik,sans-serif;line-height:1.1}
+.hc .ov span{font-size:14px;color:#e6e2da}
+.hc .ov small{font-size:14px;color:#cfd3d6;line-height:1.4;margin-top:4px}
+@media(hover:none){.hc .ov{opacity:1;transform:none}}
+.hc::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .2s;background:linear-gradient(125deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.06) 30%,rgba(255,255,255,0) 42%,rgba(255,255,255,0) 70%,rgba(255,255,255,.08) 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+@media(hover:hover){.hc .ov{display:none}.hc{transition:transform .18s ease-out,box-shadow .18s}.hc:hover,.hc:focus-visible,.hc:focus-within{z-index:2;box-shadow:0 16px 34px rgba(34,38,43,.28)}.hc:hover::after,.hc:focus-visible::after,.hc:focus-within::after{opacity:1}}
+.pop{position:fixed;z-index:30;width:280px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 14px 32px rgba(34,38,43,.2);overflow:hidden;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s}
+.pop.on{opacity:1;transform:none}
+.pop .ph{font:500 19px "Pixelify Sans",Rubik,sans-serif;padding:12px 14px 2px}
+.pop .pm{padding:0 14px 12px;font-size:14px;color:var(--teal)}
+.pop .pi{margin:0 14px 12px;border-radius:6px;overflow:hidden;aspect-ratio:16/9;background:var(--bg)}
+.pop .pi img{width:100%;height:100%;object-fit:cover}
+.pop .pd{padding:0 14px 14px;font-size:14px;line-height:1.45;color:var(--soft)}
+.px,.nav a.l,.btn,.tags li,.info dt,.pair figcaption,.go,.feat .t>span,.lib-head span,.crumb,.skill b,footer a,footer span{font-family:"Pixelify Sans",Rubik,sans-serif;font-weight:500;letter-spacing:.01em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
+.alias{color:var(--teal);font-weight:inherit}
+.logo{font:700 22px "Pixelify Sans",sans-serif;color:var(--ink);text-decoration:none;margin-right:auto}
+.nav a.l{color:var(--soft);text-decoration:none;padding:10px 0;min-height:44px;display:inline-flex;align-items:center}
+.nav a.l:hover,.nav a.l[aria-current]{color:var(--ink)}
+.crumb{color:var(--soft);font-size:15px}
+.crumb a{color:var(--soft);text-decoration:none}
+.crumb a:hover{color:var(--ink)}
+.proto{font-size:13px;color:var(--soft);text-align:center;padding:6px 16px;background:#E9E3D8}
+</style>
+<div class="proto">Prototype layout: some text and images are placeholders until the rebuild is finished.</div>
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="#home">Elvis Lee <span class="alias">/ Kutaru</span></a>
+  <a class="l" href="#home" data-v="home">Home</a>
+  <a class="l" href="#games" data-v="games">Games</a>
+  <a class="l" href="#art" data-v="art">Art</a>
+  <a class="l" href="#home" data-jump="about">About</a>
+  <a class="l" href="https://kutaruuu.itch.io/">itch.io ↗</a>
+</div></nav>
+
+<main id="home" class="view">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero .pic{border-radius:10px;overflow:hidden;border:1px solid var(--line);image-rendering:pixelated}
+.hero h1{font-size:clamp(44px,7vw,76px)}
+.hero p{font-size:18px;color:var(--soft);max-width:34em;margin:16px 0 24px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:var(--teal);color:#fff;font-weight:600;text-decoration:none}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.btn:hover{filter:brightness(1.08)}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero .txt{order:2}}
+</style>
+<section class="band"><div class="wrap hero">
+  <img class="pic" src="img/hero.gif" alt="Animated pixel-art scene: a character beside icons for the tools Elvis uses">
+  <div class="txt">
+    <h1>Elvis Lee <span class="alias">/ Kutaru</span></h1>
+    <p>Game designer and artist from Austin, Texas. I design mechanics, levels and characters in Unity, and I make the art for my games too.</p>
+    <div class="btns"><a class="btn" href="#mini-fishing-game">See the featured project</a><a class="btn ghost" href="https://kutaruuu.itch.io/">Play my games</a></div>
+  </div>
+</div></section>
+
+<style>
+.feat{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit}
+.feat img{width:100%;height:100%;object-fit:cover}
+.feat .t{padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;justify-content:center;gap:12px}
+.feat h2{font-size:clamp(32px,4vw,44px)}
+.feat p{margin:0;color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.tags li{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:4px 10px;color:var(--soft)}
+.feat:hover h2{color:var(--teal)}
+.sec-h{font-size:clamp(30px,3.6vw,40px);margin-bottom:20px}
+@media(max-width:760px){.feat{grid-template-columns:1fr}}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2 class="sec-h">Featured project</h2>
+  <a class="feat" href="#mini-fishing-game">
+    <img src="img/fish-tnt.jpg" alt="Mini Fishing Game: a TNT explosion clearing a crowded fish tank">
+    <div class="t">
+      <h2>Mini Fishing Game</h2>
+      <p>A clicker game made in about a day, rebuilt with new weapons, a TNT skill, better catching and pixel-art fish.</p>
+      <ul class="tags"><li>Solo</li><li>Unity</li><li>Game design</li><li>Pixel art</li></ul>
+      <span style="color:var(--teal);font-weight:600">Read the case study →</span>
+    </div>
+  </a>
+</div></section>
+
+<style>
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:16px}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px"><h2 class="sec-h">Games</h2><a href="#games" style="text-decoration:none">All games →</a></div>
+  <div class="games" data-games></div>
+</div></section>
+
+<style>
+.folders{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px}
+.folder{position:relative;text-decoration:none;color:inherit;display:block;padding-top:14px}
+.folder::before{content:"";position:absolute;top:0;left:0;width:42%;height:22px;background:#E4DCCD;border-radius:10px 10px 0 0}
+.folder .box{position:relative;background:#E4DCCD;border-radius:0 12px 12px 12px;padding:14px;transition:transform .15s}
+.folder:hover .box,.folder:focus-visible .box{transform:translateY(-3px)}
+.folder .peek{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;aspect-ratio:3/1.4}
+.folder .peek img{width:100%;height:100%;object-fit:cover;border-radius:6px;border:3px solid #fff;background:#fff}
+.folder .peek img:nth-child(1){transform:rotate(-3deg)}
+.folder .peek img:nth-child(3){transform:rotate(3deg)}
+.folder .meta{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:12px}
+.folder h3{font-size:24px}
+.folder .meta span{color:var(--soft);font-size:15px}
+.folder p{margin:4px 0 0;color:var(--soft);font-size:15px}
+</style>
+<section class="band" id="art-preview" style="padding-top:0"><div class="wrap">
+  <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px"><h2 class="sec-h">Art</h2><a href="#art" class="px" style="text-decoration:none">All art →</a></div>
+  <div class="folders" data-folders></div>
+</div></section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.about p{color:var(--soft);margin:0 0 14px}
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.skill{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.skill b{display:block;font-weight:600}
+.skill span{font-size:14px;color:var(--soft)}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+</style>
+<section class="band" id="about" style="padding-top:0"><div class="wrap about">
+  <div>
+    <h2 class="sec-h">About</h2>
+    <p>I'm studying Arts and Entertainment Technologies at UT Austin, focused on video game design: level design, character design, mechanics and game feel.</p>
+    <p>I mostly work solo in Unity, and I use Aseprite, Krita and Adobe Animate for art. I'm looking for game design internships.</p>
+    <p class="contact"><span class="px">Contact</span> <a href="mailto:elvis.cj.lee05@gmail.com">elvis.cj.lee05@gmail.com</a></p>
+  </div>
+  <div class="skills">
+    <div class="skill"><b>Game design</b><span>Mechanics, progression, game feel</span></div>
+    <div class="skill"><b>Level design</b><span>Layout, pacing</span></div>
+    <div class="skill"><b>Character design</b><span>Concepts, sprites</span></div>
+    <div class="skill"><b>Pixel art</b><span>Aseprite</span></div>
+    <div class="skill"><b>Illustration</b><span>Krita, Adobe Animate</span></div>
+    <div class="skill"><b>Unity</b><span>2D, URP</span></div>
+  </div>
+</div></section>
+</main>
+
+<main id="art" class="view" hidden>
+<section class="band"><div class="wrap">
+  <h1 style="font-size:clamp(40px,6vw,64px);margin-bottom:8px">Art</h1>
+  <p style="color:var(--soft);margin:0 0 24px">Open a folder to see the work inside.</p>
+  <div class="folders" data-folders></div>
+</div></section>
+</main>
+
+<main id="art-folder" class="view" hidden>
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}
+.chip{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 15px "Pixelify Sans",Rubik,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cat{margin-top:30px}
+.cat-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:14px;padding-top:14px;border-top:1px solid var(--line)}
+.cat-h h2{font-size:26px}
+.cat-h span{color:var(--soft);font-size:15px}
+.grid{columns:3 260px;column-gap:14px}
+.grid.wide{columns:1}
+.grid figure{margin:0 0 14px;break-inside:avoid}
+.zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.grid img,.grid video{width:100%;display:block}
+
+.pixel img{image-rendering:pixelated}
+</style>
+<section class="band"><div class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="#art">Art</a> / <span id="fname"></span></nav>
+  <h1 id="ftitle" style="font-size:clamp(40px,6vw,64px);margin-top:12px"></h1>
+  <p id="fdesc" style="color:var(--soft);margin:8px 0 0"></p>
+  <div class="chips" id="chips" role="group" aria-label="Filter by type"></div>
+  <div id="cats"></div>
+</div></section>
+</main>
+
+<main id="games" class="view" hidden>
+<style>
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:22px 18px}
+.cov{aspect-ratio:315/250;background-size:cover;background-position:center;display:grid;place-items:center;font:700 30px "Pixelify Sans",sans-serif;color:#fff}
+.lib-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:24px}
+.lib-head span{color:var(--soft)}
+</style>
+<section class="band"><div class="wrap">
+  <div class="lib-head"><h1 style="font-size:clamp(40px,6vw,64px)">Games</h1><span id="gcount"></span></div>
+  <div class="lib" data-games></div>
+</div></section>
+</main>
+
+<main id="mini-fishing-game" class="view" hidden>
+<style>
+.cs-head{display:grid;gap:18px}
+.cs-head h1{font-size:clamp(40px,6vw,64px)}
+.cs-head .lead{font-size:19px;color:var(--soft);max-width:40em;margin:0}
+.info{display:flex;flex-wrap:wrap;gap:1px;margin:0;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.info div{background:var(--panel);padding:12px 16px;flex:1 1 170px}
+.info dt{font-size:13px;color:var(--soft)}
+.info dd{margin:2px 0 0;font-weight:500}
+.vid{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.vid img{width:100%}
+.vid span{position:absolute;inset:auto 16px 16px auto;background:rgba(20,22,26,.8);color:#fff;padding:8px 14px;border-radius:99px;font-size:14px}
+.read{max-width:760px}
+.read p{color:var(--soft)}
+.read h2{font-size:clamp(28px,3.2vw,36px);margin:8px 0 12px;color:var(--ink)}
+</style>
+<section class="band"><div class="wrap cs-head">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="#games">Games</a> / Mini Fishing Game</nav>
+  <h1>Mini Fishing Game</h1>
+  <p class="lead">A small clicker set in a fish tank, made in about a day, then rebuilt to fix what made it tiring to play.</p>
+  <dl class="info">
+    <div><dt>Role</dt><dd>Solo: design, art, programming</dd></div>
+    <div><dt>Engine</dt><dd>Unity 6, 2D URP</dd></div>
+    <div><dt>Tools</dt><dd>Aseprite, Adobe Animate</dd></div>
+    <div><dt>Class</dt><dd>AET 357 Solo Studio</dd></div>
+    <div><dt>Timeline</dt><dd>About 1 day, then rebuilt</dd></div>
+    <div><dt>Date</dt><dd>Sep 2026, rebuilt Dec 2026</dd></div>
+  </dl>
+  <div class="btns"><a class="btn" href="https://kutaruuu.itch.io/mini-fishing-game-legacy-ver">Play the original</a><a class="btn ghost" href="https://kutaruuu.itch.io/">New version (coming)</a></div>
+  <div class="vid"><img src="img/fish-late.jpg" alt="Late game: the tank full of fish and money over $2,000"><span>Gameplay video goes here</span></div>
+</div></section>
+
+<style>
+.goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:0;padding:0;list-style:none}
+.goals li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.goals b{display:block;font-family:"Pixelify Sans",sans-serif;font-size:20px;margin-bottom:4px}
+.goals span{color:var(--soft);font-size:15px}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="read"><h2>Design goals</h2><p>After replaying the original, I wrote down what wore me out as a player and turned each one into a goal for the rebuild.</p></div>
+  <ul class="goals" id="goals"></ul>
+</div></section>
+
+<style>
+.ba{display:grid;gap:28px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.pair figure{margin:0;position:relative}
+.pair img,.pair .todo{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.pair .todo{display:grid;place-items:center;background:repeating-linear-gradient(45deg,#FFFFFF 0 12px,#EEE8DD 12px 24px);color:var(--soft);font-size:14px;text-align:center;padding:12px}
+.pair figcaption{position:absolute;top:10px;left:10px;font-size:13px;padding:3px 10px;border-radius:99px;background:rgba(20,22,26,.85);color:#fff}
+.pair .after figcaption{background:var(--teal)}
+.callout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:12px}
+.callout h3{font-size:24px;grid-column:1/-1}
+.callout p{margin:0;color:var(--soft)}
+.callout b{color:var(--ink);font-weight:600}
+@media(max-width:700px){.pair,.callout{grid-template-columns:1fr}}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="read"><h2>Before and after</h2><p>Each change, with the original on the left and the rebuild on the right.</p></div>
+  <div class="ba" id="ba"></div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.two img{border-radius:10px;border:1px solid var(--line)}
+.lineup{border-radius:8px;image-rendering:pixelated;background:#fff;margin-top:12px;border:1px solid var(--line)}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div class="read"><h2>Process and decisions</h2>
+    <p>I made the original because I'd been playing a lot of fishing games, and a fishing game needs many different fish, which made it a good chance to experiment with designs.</p>
+    <p>The part I'm proudest of is the TNT. One explosion clears every fish in its radius, and it's the most satisfying moment in the game. In the rebuild it becomes a skill on a cooldown, so it stays special instead of turning into the whole late game.</p>
+    <p>Coding isn't my strongest skill, so the new weapons and fish are set up as data I can tune in the Unity editor instead of in code.</p>
+  </div>
+  <div><img src="img/fish-drop.jpg" alt="TNT dropping into a crowded tank"><img class="lineup" src="img/fish-lineup.jpg" alt="Lineup of the original hand-drawn fish, TNT and net"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div class="read"><h2>Career relevance</h2><p>I want to work as a game designer. This project shows the full loop of that job on a small scale: spotting what feels bad in play, deciding why, and changing the systems and art to fix it.</p></div>
+  <div class="read"><h2>Reflection</h2><p>Draft: what worked, what didn't go as planned, and what I learned goes here once the rebuild is done. Anything unfinished is framed as what I'd do next with more time.</p></div>
+</div></section>
+<footer class="band" style="padding-block:24px"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between">
+  <a href="#games">← Back to games</a>
+</div></footer>
+</main>
+
+<main id="mimic-adventure" class="view" hidden>
+<style>
+#mimic-adventure .sec{padding:56px 0 8px;border-top:1px solid var(--line)}
+#mimic-adventure .sec:first-child{border-top:0;padding-top:8px}
+#mimic-adventure .sec-head{display:flex;align-items:baseline;gap:14px}
+#mimic-adventure .num{font-family:"Pixelify Sans",sans-serif;color:var(--teal);font-size:20px}
+#mimic-adventure .sec h2{font-size:clamp(28px,3.4vw,40px);margin:0}
+#mimic-adventure .sec h3{font-size:19px;margin:0 0 12px;color:var(--ink)}
+#mimic-adventure .lede{color:var(--soft);max-width:46em;font-size:18px;margin:10px 0 28px}
+#mimic-adventure .intro-cols{display:block}
+#mimic-adventure .block{margin:0 0 40px}
+#mimic-adventure .grid{display:grid;gap:16px}
+#mimic-adventure .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+#mimic-adventure .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+#mimic-adventure .g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+#mimic-adventure .grid.tight{gap:10px}
+#mimic-adventure figure{margin:0}
+#mimic-adventure figure img,#mimic-adventure figure video{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+#mimic-adventure .clip video,#mimic-adventure .gallery img{aspect-ratio:16/9;object-fit:cover}
+#mimic-adventure .sprite img{background:#F2EEF8;aspect-ratio:4/3;object-fit:contain;padding:14px}
+#mimic-adventure figcaption{margin-top:8px;color:var(--soft);font-size:14px;line-height:1.45}
+#mimic-adventure .tag{display:inline-block;margin-right:8px;padding:1px 8px;border-radius:6px;background:var(--panel);border:1px solid var(--line);color:var(--teal);font:500 13px "Pixelify Sans",sans-serif}
+#mimic-adventure .video{margin:0 0 24px}
+#mimic-adventure .video video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;background:#000}
+#mimic-adventure .mpair{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 20px}
+#mimic-adventure .mpair header{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:16px}
+#mimic-adventure .mpair p{margin:0;font-size:15px}
+#mimic-adventure .mpair p span{display:block;font:500 14px "Pixelify Sans",sans-serif;margin-bottom:2px}
+#mimic-adventure .fb span{color:var(--red)}
+#mimic-adventure .fix span{color:var(--teal)}
+#mimic-adventure .mpair figure img,#mimic-adventure .mpair figure video{aspect-ratio:16/9;object-fit:cover}
+#mimic-adventure .mpair .sprite img{object-fit:contain}
+#mimic-adventure figure.wide{margin-top:16px}
+@media(max-width:820px){#mimic-adventure .mpair header{grid-template-columns:1fr;gap:10px}#mimic-adventure .g3,#mimic-adventure .g5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#mimic-adventure .g2,#mimic-adventure .g3{grid-template-columns:1fr}}
+</style><section class="band"><div class="wrap cs-head">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="#games">Games</a> / Mimic Adventure</nav>
+  <h1>Mimic Adventure</h1>
+  <p class="lead">A 2D platformer about a treasure chest that bites back.</p>
+  <dl class="info">
+    <div><dt>Role</dt><dd>Solo: design, art, animation</dd></div>
+    <div><dt>Engine</dt><dd>Unity (started in Construct 3)</dd></div>
+    <div><dt>Tools</dt><dd>Adobe Animate</dd></div>
+    <div><dt>Class</dt><dd>AET 335M 2D Animation for Games</dd></div>
+    <div><dt>Moves</dt><dd>Walk, jump, double jump, dash, glide, stomp</dd></div>
+    <div><dt>Date</dt><dd>Sep – Nov 2026</dd></div>
+  </dl>
+  <div class="btns"><a class="btn" href="https://kutaruuu.itch.io/">Play on itch.io</a></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+<section class="sec">
+  
+  <div class="sec-head"><span class="num">01</span><h2>Final Game Showcase</h2></div>
+  <div class="intro-cols">
+    <p class="lede">You play as a mimic chest crossing a glowing crystal cave full of acid-trailing worms, cracking open item boxes for eyeball collectibles, all to reach the girl mimic waiting at the end. Every sprite and animation was drawn by hand in Adobe Animate. The project began in Construct 3 and was rebuilt in Unity, with the professor's approval, for the final version.</p>
+    
+  </div>
+  <div class="video"><video controls playsinline preload="metadata" poster="img/mimic/img/shot_01_title_screen.jpg" width="1920" height="1080"><source src="img/mimic/video/mimic-adventure-gameplay.mp4" type="video/mp4"></video></div>
+  <div class="grid g3 gallery"><figure class=""><img src="img/mimic/img/shot_01_title_screen.jpg" alt="Title screen: the level runs behind the title until the player clicks." width="1600" height="900" loading="lazy"><figcaption>Title screen: the level runs behind the title until the player clicks.</figcaption></figure><figure class=""><img src="img/mimic/img/shot_03_item_box_burst.jpg" alt="Hitting an item box from below bursts out collectible eyeballs." width="1600" height="900" loading="lazy"><figcaption>Hitting an item box from below bursts out collectible eyeballs.</figcaption></figure><figure class=""><img src="img/mimic/img/shot_06_worm_stomp.jpg" alt="Stomping a worm: squash, smoke poof and splat burst." width="1600" height="900" loading="lazy"><figcaption>Stomping a worm: squash, smoke poof and splat burst.</figcaption></figure></div>
+</section><section class="sec"><div class="sec-head"><span class="num">02</span><h2>Initial Visual Development</h2></div><p class="lede">Where it started: ten ideas each for the player, the enemy and the world. Each sheet is shown full size in its own section below.</p><div class="block"><h3>Early character, enemy &amp; environment ideas</h3><div class="grid g3 "><figure class=""><img src="img/mimic/img/char_concepts.jpg" alt="Ten character concept sketches" width="1600" height="900" loading="lazy"><figcaption><span class="tag">Character</span>Character concepts: ten ideas. The mimic chest became the player.</figcaption></figure><figure class=""><img src="img/mimic/img/enemy_concepts.jpg" alt="Ten enemy concept sketches" width="1600" height="900" loading="lazy"><figcaption><span class="tag">Enemy</span>Enemy concepts: from hooded figures to toothy worms.</figcaption></figure><figure class=""><img src="img/mimic/img/env_thumbs.jpg" alt="Ten environment thumbnails" width="1600" height="900" loading="lazy"><figcaption><span class="tag">Environment</span>Environment thumbnails: ruins, lava caves, forests and cliffs in grayscale.</figcaption></figure></div></div><div class="block"><h3>Character &amp; enemy variations</h3><div class="grid g2 "><figure class=""><img src="img/mimic/img/char_refine.jpg" alt="Character variations" width="1600" height="900" loading="lazy"><figcaption><span class="tag">Character</span>Ten variations of the mimic chest.</figcaption></figure><figure class=""><img src="img/mimic/img/enemy_refine.jpg" alt="Enemy variations" width="1600" height="900" loading="lazy"><figcaption><span class="tag">Enemy</span>Ten variations of the worm.</figcaption></figure></div></div><div class="block"><h3>Early visual direction</h3><figure class=""><img src="img/mimic/img/env_breakdown_old.jpg" alt="First combined mock-up and asset breakdown" width="1600" height="900" loading="lazy"><figcaption>The first look at everything together: crystal cave, mimic, worm and the flat-color-with-outlines art style.</figcaption></figure></div></section><section class="sec"><div class="sec-head"><span class="num">03</span><h2>Character Development</h2></div><p class="lede">The mimic chest: picked from ten concepts, refined through ten variations, then animated frame by frame.</p><div class="block"><h3>Initial concepts</h3><figure class=""><img src="img/mimic/img/char_concepts.jpg" alt="Initial character concepts" width="1600" height="900" loading="lazy"><figcaption>Ten initial character concepts; the mimic chest was chosen.</figcaption></figure></div><div class="block"><h3>Refined variations</h3><figure class=""><img src="img/mimic/img/char_refine.jpg" alt="Refined mimic variations" width="1600" height="900" loading="lazy"><figcaption>Ten refined variations of the mimic chest.</figcaption></figure></div><div class="block"><h3>Selected design &amp; color</h3><div class="grid g2 "><figure class="sprite"><img src="img/mimic/gif/player_idle_still.png" alt="Final character artwork: flat colors with a thick dark outline." width="370" height="320" loading="lazy"><figcaption><span class="tag">Final</span>Final character artwork: flat colors with a thick dark outline.</figcaption></figure><figure class=""><img src="img/mimic/img/player_early_color.jpg" alt="First colored mimic sprite" width="1200" height="675" loading="lazy"><figcaption><span class="tag">Color pass</span>Color development: the first colored pass of the chosen design.</figcaption></figure></div></div><div class="block"><h3>Animation set</h3><div class="grid g3 "><figure class="sprite"><img src="img/mimic/gif/player_idle.gif" alt="Idle" width="370" height="320" loading="lazy"><figcaption><span class="tag">Idle</span></figcaption></figure><figure class="sprite"><img src="img/mimic/gif/player_run.gif" alt="Run cycle" width="372" height="320" loading="lazy"><figcaption><span class="tag">Run</span>Run cycle</figcaption></figure><figure class="sprite"><img src="img/mimic/gif/player_jump.gif" alt="Jump" width="355" height="320" loading="lazy"><figcaption><span class="tag">Jump</span></figcaption></figure><figure class="sprite"><img src="img/mimic/gif/player_double_jump.gif" alt="Double jump" width="423" height="320" loading="lazy"><figcaption><span class="tag">Double jump</span></figcaption></figure><figure class="sprite"><img src="img/mimic/gif/player_dash.gif" alt="Dash" width="322" height="320" loading="lazy"><figcaption><span class="tag">Dash</span></figcaption></figure><figure class="sprite"><img src="img/mimic/gif/player_glide.gif" alt="Glide" width="560" height="305" loading="lazy"><figcaption><span class="tag">Glide</span></figcaption></figure></div></div><div class="block"><h3>Functioning in engine</h3><div class="grid g2 "><figure class=""><img src="img/mimic/img/c3_char.jpg" alt="The character in the Construct 3 animation test" width="1600" height="764" loading="lazy"><figcaption><span class="tag">Construct 3</span>The animation test level, cycling through every move.</figcaption></figure><figure class="clip"><video src="img/mimic/clips/glide.mp4" poster="img/mimic/clips/glide.jpg" autoplay muted loop playsinline preload="metadata" width="960" height="540" aria-label="Gliding with the wing flap animation during gameplay."></video><figcaption><span class="tag">Unity</span>Gliding with the wing flap animation during gameplay.</figcaption></figure></div></div></section><section class="sec"><div class="sec-head"><span class="num">04</span><h2>Enemy Development</h2></div><p class="lede">The worm: a ground patroller with a mouth full of teeth, pushed from a pale grub to a hostile red in revision.</p><div class="block"><h3>10 original enemy concepts</h3><figure class=""><img src="img/mimic/img/enemy_concepts.jpg" alt="Ten enemy concepts" width="1600" height="900" loading="lazy"><figcaption>Ten enemy concepts</figcaption></figure></div><div class="block"><h3>Refinement sketches</h3><figure class=""><img src="img/mimic/img/enemy_refine.jpg" alt="Worm refinement sketches" width="1600" height="900" loading="lazy"><figcaption>Ten refinements of the worm idea</figcaption></figure></div><div class="block"><h3>Selected design, color &amp; animation</h3><div class="grid g2 "><figure class="sprite"><img src="img/mimic/gif/worm_old.gif" alt="First color and walk cycle: a pale yellow worm." width="560" height="245" loading="lazy"><figcaption><span class="tag">First version</span>First color and walk cycle: a pale yellow worm.</figcaption></figure><figure class="sprite"><img src="img/mimic/gif/worm_final.gif" alt="Final rendering and walk cycle: hostile red with purple teeth." width="560" height="245" loading="lazy"><figcaption><span class="tag">Final</span>Final rendering and walk cycle: hostile red with purple teeth.</figcaption></figure></div></div><div class="block"><h3>Functioning in engine</h3><div class="grid g2 "><figure class=""><img src="img/mimic/img/c3_enemy.jpg" alt="Worm patrolling in Construct 3" width="1600" height="900" loading="lazy"><figcaption><span class="tag">Construct 3</span>The first worm patrolling the kit&#x27;s test level.</figcaption></figure><figure class="clip"><video src="img/mimic/clips/stomp.mp4" poster="img/mimic/clips/stomp.jpg" autoplay muted loop playsinline preload="metadata" width="960" height="540" aria-label="The final worm, with its acid trail and stomp death."></video><figcaption><span class="tag">Unity</span>The final worm, with its acid trail and stomp death.</figcaption></figure></div></div></section><section class="sec"><div class="sec-head"><span class="num">05</span><h2>Environment Development</h2></div><p class="lede">A crystal cave built in layers: glowing foreground shards, deep blue midground crystals and a red-violet sky.</p><div class="block"><h3>Environment thumbnails</h3><div class="grid g5 tight"><figure class=""><img src="img/mimic/img/env_thumb01.jpg" alt="Environment thumbnail 1" width="800" height="450" loading="lazy"></figure><figure class=""><img src="img/mimic/img/env_thumb02.jpg" alt="Environment thumbnail 2" width="800" height="450" loading="lazy"></figure><figure class=""><img src="img/mimic/img/env_thumb03.jpg" alt="Environment thumbnail 3" width="800" height="450" loading="lazy"></figure><figure class=""><img src="img/mimic/img/env_thumb04.jpg" alt="Environment thumbnail 4" width="800" height="450" loading="lazy"></figure><figure class=""><img src="img/mimic/img/env_thumb05.jpg" alt="Environment thumbnail 5" width="800" height="450" loading="lazy"></figure><figure class=""><img src="img/mimic/img/env_thumb06.jpg" alt="Environment thumbnail 6" width="800" height="450" loading="lazy"></figure><figure class=""><img src="img/mimic/img/env_thumb07.jpg" alt="Environment thumbnail 7" width="800" height="450" loading="lazy"></figure><figure class=""><img src="img/mimic/img/env_thumb08.jpg" alt="Environment thumbnail 8" width="800" height="450" loading="lazy"></figure><figure class=""><img src="img/mimic/img/env_thumb09.jpg" alt="Environment thumbnail 9" width="800" height="450" loading="lazy"></figure><figure class=""><img src="img/mimic/img/env_thumb10.jpg" alt="Environment thumbnail 10" width="800" height="450" loading="lazy"></figure></div></div><div class="block"><h3>Selected direction &amp; full-color mock-up</h3><figure class=""><img src="img/mimic/img/env_mockup.jpg" alt="Full-color environment mock-up" width="1600" height="900" loading="lazy"><figcaption>The first full-color mock-up set the crystal cave direction.</figcaption></figure></div><div class="block"><h3>Asset breakdown: foreground, midground, background</h3><figure class=""><img src="img/mimic/img/env_breakdown.jpg" alt="Labeled asset breakdown" width="1600" height="900" loading="lazy"><figcaption>Player, enemy, ground, platforms, foreground, midground, background and sky, drawn as separate layers.</figcaption></figure></div><div class="block"><h3>Color &amp; rendering development</h3><div class="grid g2 "><figure class=""><img src="img/mimic/img/env_mockup.jpg" alt="First mock-up" width="1600" height="900" loading="lazy"><figcaption><span class="tag">Before</span>First pass: heavy outlines on every crystal.</figcaption></figure><figure class=""><img src="img/mimic/img/env_mockup_rev.jpg" alt="Revised mock-up" width="1600" height="900" loading="lazy"><figcaption><span class="tag">Revised</span>Softer back layers and a glowing foreground for depth.</figcaption></figure></div></div><div class="block"><h3>Final environment in engine</h3><div class="grid g2 "><figure class=""><img src="img/mimic/img/c3_env2.jpg" alt="Environment in Construct 3" width="1600" height="900" loading="lazy"><figcaption><span class="tag">Construct 3</span>The layered cave in the kit.</figcaption></figure><figure class="clip"><video src="img/mimic/clips/parallax.mp4" poster="img/mimic/clips/parallax.jpg" autoplay muted loop playsinline preload="metadata" width="960" height="540" aria-label="Parallax layers, drifting fog and saturated foreground crystals."></video><figcaption><span class="tag">Unity</span>Parallax layers, drifting fog and saturated foreground crystals.</figcaption></figure></div></div></section><section class="sec"><div class="sec-head"><span class="num">06</span><h2>Environmental Animation</h2></div><p class="lede">Small loops that make the cave feel alive: crystals, a mushroom and a flying monster.</p><div class="block"><h3>Animation planning</h3><figure class=""><img src="img/mimic/img/envanim_plan.jpg" alt="Environment screenshot with animation planning sketches" width="1600" height="900" loading="lazy"><figcaption>Planning sketch drawn over the environment: what moves, and where.</figcaption></figure></div><div class="block"><h3>Animated elements</h3><div class="grid g3 "><figure class="sprite"><img src="img/mimic/gif/deco_crystal.gif" alt="Small crystal loop, resting on its first frame for a random time." width="188" height="320" loading="lazy"><figcaption><span class="tag">Crystal</span>Small crystal loop, resting on its first frame for a random time.</figcaption></figure><figure class="sprite"><img src="img/mimic/gif/deco_mushroom_final.gif" alt="Mushroom loop." width="349" height="320" loading="lazy"><figcaption><span class="tag">Mushroom</span>Mushroom loop.</figcaption></figure><figure class="sprite"><img src="img/mimic/gif/deco_monster_final.gif" alt="Small flying monster." width="537" height="320" loading="lazy"><figcaption><span class="tag">Monster</span>Small flying monster.</figcaption></figure></div></div><div class="block"><h3>Functioning in the environment</h3><div class="grid g2 "><figure class=""><img src="img/mimic/img/c3_envanim.jpg" alt="Environmental animation in Construct 3" width="1600" height="900" loading="lazy"><figcaption><span class="tag">Construct 3</span>Animated elements placed in the cave.</figcaption></figure><figure class="clip"><video src="img/mimic/clips/title_drop.mp4" poster="img/mimic/clips/title_drop.jpg" autoplay muted loop playsinline preload="metadata" width="960" height="540" aria-label="Mushrooms and eyeballs animating on the ground layer as the mimic drops in."></video><figcaption><span class="tag">Unity</span>Mushrooms and eyeballs animating on the ground layer as the mimic drops in.</figcaption></figure></div></div></section><section class="sec"><div class="sec-head"><span class="num">07</span><h2>Items &amp; Item Box</h2></div><p class="lede">A collectible eyeball and a toothy item box that is hit from below to burst open.</p><div class="block"><h3>10 collectible concepts &amp; 10 item box concepts</h3><div class="grid g2 "><figure class=""><img src="img/mimic/img/item_concepts.jpg" alt="Ten collectible item concepts" width="1600" height="900" loading="lazy"><figcaption>Collectible concepts</figcaption></figure><figure class=""><img src="img/mimic/img/box_concepts.jpg" alt="Ten item box concepts" width="1600" height="900" loading="lazy"><figcaption>Item box concepts</figcaption></figure></div></div><div class="block"><h3>Selected final designs</h3><figure class=""><img src="img/mimic/img/item_final.jpg" alt="Final eyeball and item box designs" width="1600" height="900" loading="lazy"><figcaption>Final eyeball collectible and item box.</figcaption></figure></div><div class="block"><h3>Animations</h3><div class="grid g3 "><figure class="sprite"><img src="img/mimic/gif/eyeball_final.gif" alt="Eyeball idle loop, resting between plays." width="314" height="320" loading="lazy"><figcaption><span class="tag">Item idle</span>Eyeball idle loop, resting between plays.</figcaption></figure><figure class="sprite"><img src="img/mimic/gif/itembox_idle.gif" alt="Item box idle loop." width="472" height="320" loading="lazy"><figcaption><span class="tag">Box idle</span>Item box idle loop.</figcaption></figure><figure class="sprite"><img src="img/mimic/gif/itembox_open.gif" alt="Item box open animation." width="359" height="320" loading="lazy"><figcaption><span class="tag">Box open</span>Item box open animation.</figcaption></figure></div></div><div class="block"><h3>In-game implementation</h3><div class="grid g2 "><figure class=""><img src="img/mimic/img/c3_itemburst.jpg" alt="Item box in Construct 3" width="1600" height="900" loading="lazy"><figcaption><span class="tag">Construct 3</span>Item box and eyeballs in the cave.</figcaption></figure><figure class="clip"><video src="img/mimic/clips/itembox.mp4" poster="img/mimic/clips/itembox.jpg" autoplay muted loop playsinline preload="metadata" width="960" height="540" aria-label="Hit from below, the box opens and eyeballs fan out."></video><figcaption><span class="tag">Unity</span>Hit from below, the box opens and eyeballs fan out.</figcaption></figure></div></div></section><section class="sec"><div class="sec-head"><span class="num">08</span><h2>Particle Effects</h2></div><p class="lede">Effects that give every action a response: jump puffs, dash streaks, smoke and falling crystal shards.</p><div class="block"><h3>Jump, dash &amp; smoke concepts</h3><figure class=""><img src="img/mimic/img/particle_sketch.jpg" alt="Jump, dash and smoke particle sketches" width="1600" height="900" loading="lazy"><figcaption>Concept sheet: jump, dash and smoke (fog) particles.</figcaption></figure></div><div class="block"><h3>Selected final effects</h3><div class="grid g3 "><figure class="sprite"><img src="img/mimic/gif/particle_jump.gif" alt="Jump / land puff." width="354" height="320" loading="lazy"><figcaption><span class="tag">Jump</span>Jump / land puff.</figcaption></figure><figure class="sprite"><img src="img/mimic/gif/particle_dash.gif" alt="Dash streak." width="560" height="305" loading="lazy"><figcaption><span class="tag">Dash</span>Dash streak.</figcaption></figure><figure class="sprite"><img src="img/mimic/gif/particle_leaf.gif" alt="Falling crystal shard (ambient)." width="177" height="240" loading="lazy"><figcaption><span class="tag">Ambient</span>Falling crystal shard (ambient).</figcaption></figure></div></div><div class="block"><h3>Particles during gameplay</h3><div class="grid g2 "><figure class=""><img src="img/mimic/img/c3_particles.jpg" alt="Particles in Construct 3" width="1600" height="900" loading="lazy"><figcaption><span class="tag">Construct 3</span>Jump and smoke particles in play.</figcaption></figure><figure class="clip"><video src="img/mimic/clips/dash.mp4" poster="img/mimic/clips/dash.jpg" autoplay muted loop playsinline preload="metadata" width="960" height="540" aria-label="Dash streak, plus a ground-colored dust burst on heavy landings."></video><figcaption><span class="tag">Unity</span>Dash streak, plus a ground-colored dust burst on heavy landings.</figcaption></figure></div></div></section><section class="sec"><div class="sec-head"><span class="num">09</span><h2>Peer Review &amp; Revision</h2></div><p class="lede">Changes made after the full-project peer review. Most feedback was about the enemy and the environment.</p><article class="mpair"><header><p class="fb"><span>Feedback</span>Worms looked harmless and floated above the ground.</p><p class="fix"><span>Change</span>Recolored the worm to a hostile red with purple teeth, and fixed its collider so it sits on the floor.</p></header><div class="grid g2"><figure class="sprite"><img src="img/mimic/gif/worm_old.gif" alt="Before" width="560" height="245" loading="lazy"><figcaption><span class="tag">Before</span></figcaption></figure><figure class="sprite"><img src="img/mimic/gif/worm_final.gif" alt="After" width="560" height="245" loading="lazy"><figcaption><span class="tag">After</span></figcaption></figure></div></article><article class="mpair"><header><p class="fb"><span>Feedback</span>Enemies vanished with no feedback.</p><p class="fix"><span>Change</span>Added a stomp death: a squash, a smoke poof and a dark red splat burst.</p></header><div class="grid g2"><figure class=""><img src="img/mimic/img/c3_items.jpg" alt="Construct version without a death effect" width="1600" height="900" loading="lazy"><figcaption><span class="tag">Before</span>The worm simply disappeared.</figcaption></figure><figure class="clip"><video src="img/mimic/clips/stomp.mp4" poster="img/mimic/clips/stomp.jpg" autoplay muted loop playsinline preload="metadata" width="960" height="540" aria-label="Squash, poof and splat."></video><figcaption><span class="tag">After</span>Squash, poof and splat.</figcaption></figure></div></article><article class="mpair"><header><p class="fb"><span>Feedback</span>Eyeballs all animated in sync and weren&#x27;t creepy enough.</p><p class="fix"><span>Change</span>Redrew them bloodshot, and gave each a random start frame and rest time.</p></header><div class="grid g2"><figure class="sprite"><img src="img/mimic/gif/eyeball_old.gif" alt="Before" width="314" height="320" loading="lazy"><figcaption><span class="tag">Before</span></figcaption></figure><figure class="sprite"><img src="img/mimic/gif/eyeball_final.gif" alt="After" width="314" height="320" loading="lazy"><figcaption><span class="tag">After</span></figcaption></figure></div></article><article class="mpair"><header><p class="fb"><span>Feedback</span>The mushroom&#x27;s outline was too soft next to the rest of the art.</p><p class="fix"><span>Change</span>Redrew it with a darker outline to match the line weight elsewhere.</p></header><div class="grid g2"><figure class="sprite"><img src="img/mimic/gif/deco_mushroom_old.gif" alt="Before" width="349" height="320" loading="lazy"><figcaption><span class="tag">Before</span></figcaption></figure><figure class="sprite"><img src="img/mimic/gif/deco_mushroom_final.gif" alt="After" width="349" height="320" loading="lazy"><figcaption><span class="tag">After</span></figcaption></figure></div></article><article class="mpair"><header><p class="fb"><span>Feedback</span>Hitting the chest didn&#x27;t clearly show a reward, and it read as touchable from any side.</p><p class="fix"><span>Change</span>The box now only opens from below, plays its open animation, and fans eyeballs out.</p></header><div class="grid g2"><figure class=""><img src="img/mimic/img/c3_itemburst.jpg" alt="Construct item box" width="1600" height="900" loading="lazy"><figcaption><span class="tag">Before</span></figcaption></figure><figure class="clip"><video src="img/mimic/clips/itembox.mp4" poster="img/mimic/clips/itembox.jpg" autoplay muted loop playsinline preload="metadata" width="960" height="540" aria-label=""></video><figcaption><span class="tag">After</span></figcaption></figure></div></article><article class="mpair"><header><p class="fb"><span>Feedback</span>Particles were too big and too many, covering the action.</p><p class="fix"><span>Change</span>Rebuilt all effects at a smaller size and count, timed to the action.</p></header><div class="grid g2"><figure class=""><img src="img/mimic/img/c3_particles.jpg" alt="Large particles in Construct" width="1600" height="900" loading="lazy"><figcaption><span class="tag">Before</span></figcaption></figure><figure class=""><img src="img/mimic/img/shot_05_dash.jpg" alt="Smaller dash effect in Unity" width="1600" height="900" loading="lazy"><figcaption><span class="tag">After</span></figcaption></figure></div></article><article class="mpair"><header><p class="fb"><span>Feedback</span>Movement lacked feedback, and the worm needed a trail.</p><p class="fix"><span>Change</span>Added a small red acid trail that follows each worm.</p></header><div class="grid g2"><figure class=""><img src="img/mimic/img/c3_enemy.jpg" alt="Worm without trail" width="1600" height="900" loading="lazy"><figcaption><span class="tag">Before</span></figcaption></figure><figure class=""><img src="img/mimic/img/shot_02_jump_toward_worm.jpg" alt="Worm with acid trail" width="1600" height="900" loading="lazy"><figcaption><span class="tag">After</span></figcaption></figure></div></article></section><section class="sec"><div class="sec-head"><span class="num">10</span><h2>Final Polish</h2></div><p class="lede">From the Construct 3 class build to the finished Unity version.</p><article class="mpair"><header><p class="fb"><span>Feedback</span>Earlier build: Construct 3, kit debug overlay, flat layers.</p><p class="fix"><span>Change</span>Final build: Unity, layered parallax, fog, a saturation pass on the foreground, and no debug text.</p></header><div class="grid g2"><figure class=""><img src="img/mimic/img/c3_env1.jpg" alt="Construct 3 build" width="1600" height="900" loading="lazy"><figcaption><span class="tag">Before</span>Construct 3 build</figcaption></figure><figure class=""><img src="img/mimic/img/u_env.jpg" alt="Final Unity build" width="1600" height="900" loading="lazy"><figcaption><span class="tag">After</span>Final Unity build</figcaption></figure></div></article><div class="block"><h3>Final polish highlights</h3><div class="grid g2 "><figure class="clip"><video src="img/mimic/clips/title_drop.mp4" poster="img/mimic/clips/title_drop.jpg" autoplay muted loop playsinline preload="metadata" width="960" height="540" aria-label="Title screen that fades into gameplay; the mimic drops in and kicks up ground-colored dust."></video><figcaption><span class="tag">Title &amp; landing</span>Title screen that fades into gameplay; the mimic drops in and kicks up ground-colored dust.</figcaption></figure><figure class="clip"><video src="img/mimic/clips/glide.mp4" poster="img/mimic/clips/glide.jpg" autoplay muted loop playsinline preload="metadata" width="960" height="540" aria-label="Glide wing flap: one flap, a short random pause, then another."></video><figcaption><span class="tag">Animation</span>Glide wing flap: one flap, a short random pause, then another.</figcaption></figure><figure class="clip"><video src="img/mimic/clips/parallax.mp4" poster="img/mimic/clips/parallax.jpg" autoplay muted loop playsinline preload="metadata" width="960" height="540" aria-label="Fog and parallax layers give the cave depth; the foreground is saturated to match the background."></video><figcaption><span class="tag">Environment</span>Fog and parallax layers give the cave depth; the foreground is saturated to match the background.</figcaption></figure><figure class="clip"><video src="img/mimic/clips/hearts.mp4" poster="img/mimic/clips/hearts.jpg" autoplay muted loop playsinline preload="metadata" width="960" height="540" aria-label="The ending: hearts in lighter and darker reds rise between the two mimics."></video><figcaption><span class="tag">Ending</span>The ending: hearts in lighter and darker reds rise between the two mimics.</figcaption></figure></div></div></section><section class="sec"><div class="sec-head"><span class="num">11</span><h2>Final Project</h2></div><p class="lede">The completed game: Mimic Adventure.</p><div class="video"><video controls playsinline preload="metadata" poster="img/mimic/img/shot_01_title_screen.jpg" width="1920" height="1080"><source src="img/mimic/video/mimic-adventure-gameplay.mp4" type="video/mp4"></video></div><div class="block"><h3>Final screenshots</h3><div class="grid g3 gallery"><figure class=""><img src="img/mimic/img/shot_01_title_screen.jpg" alt="Title screen: the level runs behind the title until the player clicks." width="1600" height="900" loading="lazy"><figcaption>Title screen: the level runs behind the title until the player clicks.</figcaption></figure><figure class=""><img src="img/mimic/img/shot_02_jump_toward_worm.jpg" alt="Jumping toward a worm and its acid trail." width="1600" height="900" loading="lazy"><figcaption>Jumping toward a worm and its acid trail.</figcaption></figure><figure class=""><img src="img/mimic/img/shot_03_item_box_burst.jpg" alt="Hitting an item box from below bursts out collectible eyeballs." width="1600" height="900" loading="lazy"><figcaption>Hitting an item box from below bursts out collectible eyeballs.</figcaption></figure><figure class=""><img src="img/mimic/img/shot_04_glide.jpg" alt="Gliding on wing flaps over the cave." width="1600" height="900" loading="lazy"><figcaption>Gliding on wing flaps over the cave.</figcaption></figure><figure class=""><img src="img/mimic/img/shot_05_dash.jpg" alt="Dash with its streak effect." width="1600" height="900" loading="lazy"><figcaption>Dash with its streak effect.</figcaption></figure><figure class=""><img src="img/mimic/img/shot_06_worm_stomp.jpg" alt="Stomping a worm: squash, smoke poof and splat burst." width="1600" height="900" loading="lazy"><figcaption>Stomping a worm: squash, smoke poof and splat burst.</figcaption></figure></div><figure class="wide"><img src="img/mimic/img/shot_07_ending_hearts.jpg" alt="The ending: the mimic reaches the girl mimic and hearts rise between them." width="1600" height="900" loading="lazy"><figcaption>The ending: the mimic reaches the girl mimic and hearts rise between them.</figcaption></figure></div><div class="block"><h3>Final cast</h3><div class="grid g3 "><figure class="sprite"><img src="img/mimic/gif/player_run.gif" alt="Final character" width="372" height="320" loading="lazy"><figcaption><span class="tag">Character</span>Final character</figcaption></figure><figure class="sprite"><img src="img/mimic/gif/worm_final.gif" alt="Final enemy" width="560" height="245" loading="lazy"><figcaption><span class="tag">Enemy</span>Final enemy</figcaption></figure><figure class="sprite"><img src="img/mimic/gif/eyeball_final.gif" alt="Final collectible" width="314" height="320" loading="lazy"><figcaption><span class="tag">Item</span>Final collectible</figcaption></figure><figure class="sprite"><img src="img/mimic/gif/itembox_open.gif" alt="Final item box" width="359" height="320" loading="lazy"><figcaption><span class="tag">Item box</span>Final item box</figcaption></figure><figure class="sprite"><img src="img/mimic/gif/deco_monster_final.gif" alt="Final environment animation" width="537" height="320" loading="lazy"><figcaption><span class="tag">Env. animation</span>Final environment animation</figcaption></figure><figure class="sprite"><img src="img/mimic/gif/particle_jump.gif" alt="Final particle effect" width="354" height="320" loading="lazy"><figcaption><span class="tag">Particles</span>Final particle effect</figcaption></figure></div></div><div class="block"><h3>Final environment</h3><figure class=""><img src="img/mimic/img/u_env.jpg" alt="Final environment" width="1600" height="900" loading="lazy"><figcaption>The finished crystal cave: parallax crystal layers, fog, animated decorations and items.</figcaption></figure></div></section>
+</div></section>
+<footer class="band" style="padding-block:24px"><div class="wrap"><a href="#games">← Back to games</a></div></footer>
+</main>
+
+<main id="bone" class="view" hidden>
+<style>
+#bone .sec{padding:56px 0 8px;border-top:1px solid var(--line)}
+#bone .sec:first-child{border-top:0;padding-top:8px}
+#bone .sec-head{display:flex;align-items:baseline;gap:14px}
+#bone .num{font-family:"Pixelify Sans",sans-serif;color:var(--teal);font-size:20px}
+#bone .sec h2{font-size:clamp(28px,3.4vw,40px);margin:0}
+#bone .sec h3{font-size:19px;margin:0 0 12px;color:var(--ink)}
+#bone .lede{color:var(--soft);max-width:46em;font-size:18px;margin:10px 0 28px}
+#bone .block{margin:0 0 40px}
+#bone .grid{display:grid;gap:14px}
+#bone .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+#bone .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+#bone .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+#bone figure{margin:0}
+#bone figure img,#bone video{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#000}
+#bone .dk img{background:#1B1B1E;aspect-ratio:4/3;object-fit:contain;padding:14px}
+#bone .dk.wide img{aspect-ratio:16/7}
+#bone figcaption{margin-top:8px;color:var(--soft);font-size:14px;line-height:1.45}
+#bone .tag{display:inline-block;margin-right:8px;padding:1px 8px;border-radius:6px;background:var(--panel);border:1px solid var(--line);color:var(--teal);font:500 13px "Pixelify Sans",sans-serif}
+@media(max-width:820px){#bone .g3,#bone .g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#bone .g2{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="wrap cs-head">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="#games">Games</a> / Bone (Demo)</nav>
+  <h1>Bone (Demo)</h1>
+  <p class="lead">A weird-shaped skull wakes up in a dark world made of bones and has to find its way out.</p>
+  <dl class="info">
+    <div><dt>Role</dt><dd>Solo: level design, character art, mechanics, UI</dd></div>
+    <div><dt>Engine</dt><dd>Unity 2D</dd></div>
+    <div><dt>Tools</dt><dd>Adobe Animate</dd></div>
+    <div><dt>Date</dt><dd>Jan – Feb 2026, personal project</dd></div>
+    <div><dt>Moves</dt><dd>Move, jump, double jump, dash, interact</dd></div>
+  </dl>
+  <div class="btns"><a class="btn" href="https://kutaruuu.itch.io/bone-demo">Play on itch.io</a></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+<section class="sec"><div class="sec-head"><span class="num">01</span><h2>Trailer</h2></div><p class="lede">The demo is one level, about two to three minutes long: dodge spikes, find keys to open doors, and escape. The aesthetic is the part I am proudest of.</p><div class="block"><video controls playsinline preload="metadata" poster="img/bone/trailer.jpg"><source src="img/bone/trailer.mp4" type="video/mp4"></video></div><div class="grid g3"><figure><img loading="lazy" src="img/bone/ss1.jpg" alt="ss1.jpg"></figure><figure><img loading="lazy" src="img/bone/ss2.jpg" alt="ss2.jpg"></figure><figure><img loading="lazy" src="img/bone/ss3.jpg" alt="ss3.jpg"></figure></div></section><section class="sec"><div class="sec-head"><span class="num">02</span><h2>Player character</h2></div><p class="lede">The player is a skull with a long, curved horn and a ribcage body, drawn in the same gray linework as the world around it.</p><div class="grid g2 dk"><figure><img loading="lazy" src="img/bone/Player-Character-design-demo.png" alt="Design"><figcaption><span class="tag">Design</span></figcaption></figure><figure><img loading="lazy" src="img/bone/Player-Character-01.png" alt="In game"><figcaption><span class="tag">In game</span></figcaption></figure></div></section><section class="sec"><div class="sec-head"><span class="num">03</span><h2>A world made of bones</h2></div><p class="lede">Every platform and wall is built from drawn bones: skulls, spines, femurs, ribs and fragments, reused and rotated to build the level.</p><div class="block"><h3>Skulls</h3><div class="grid g4 dk"><figure><img loading="lazy" src="img/bone/Skull_01.png" alt="Skull_01.png"></figure><figure><img loading="lazy" src="img/bone/Skull_02.png" alt="Skull_02.png"></figure><figure><img loading="lazy" src="img/bone/Skull_03.png" alt="Skull_03.png"></figure><figure><img loading="lazy" src="img/bone/Skull_04.png" alt="Skull_04.png"></figure><figure><img loading="lazy" src="img/bone/Skull_05.png" alt="Skull_05.png"></figure><figure><img loading="lazy" src="img/bone/Skull_06.png" alt="Skull_06.png"></figure><figure><img loading="lazy" src="img/bone/Skull_07.png" alt="Skull_07.png"></figure><figure><img loading="lazy" src="img/bone/Skull_08.png" alt="Skull_08.png"></figure></div></div><div class="block"><h3>Spines</h3><div class="grid g3 dk"><figure><img loading="lazy" src="img/bone/Spine_01.png" alt="Spine_01.png"></figure><figure><img loading="lazy" src="img/bone/Spine_02.png" alt="Spine_02.png"></figure><figure><img loading="lazy" src="img/bone/Spine_03.png" alt="Spine_03.png"></figure><figure><img loading="lazy" src="img/bone/Spine_04.png" alt="Spine_04.png"></figure><figure><img loading="lazy" src="img/bone/Spine_05.png" alt="Spine_05.png"></figure><figure><img loading="lazy" src="img/bone/Spine_06.png" alt="Spine_06.png"></figure></div></div><div class="block"><h3>Femurs, ribs and fragments</h3><div class="grid g4 dk"><figure><img loading="lazy" src="img/bone/Femur_01.png" alt="Femur_01.png"></figure><figure><img loading="lazy" src="img/bone/Femur_02.png" alt="Femur_02.png"></figure><figure><img loading="lazy" src="img/bone/Femur_03.png" alt="Femur_03.png"></figure><figure><img loading="lazy" src="img/bone/Femur_04.png" alt="Femur_04.png"></figure><figure><img loading="lazy" src="img/bone/Ribs_01.png" alt="Ribs_01.png"></figure><figure><img loading="lazy" src="img/bone/Ribs_02.png" alt="Ribs_02.png"></figure><figure><img loading="lazy" src="img/bone/Fragment_01.png" alt="Fragment_01.png"></figure><figure><img loading="lazy" src="img/bone/Fragment_02.png" alt="Fragment_02.png"></figure></div></div></section><section class="sec"><div class="sec-head"><span class="num">04</span><h2>Hazards and interactables</h2></div><p class="lede">Spikes are the main threat. Keys open doors, and an E prompt shows what can be used.</p><div class="block"><h3>Spikes</h3><div class="grid g3 dk"><figure><img loading="lazy" src="img/bone/Spike_01-D.png" alt="Spike_01-D.png"></figure><figure><img loading="lazy" src="img/bone/Spike_01-L.png" alt="Spike_01-L.png"></figure><figure><img loading="lazy" src="img/bone/Spike_01-S.png" alt="Spike_01-S.png"></figure><figure><img loading="lazy" src="img/bone/Spike_01-S-U.png" alt="Spike_01-S-U.png"></figure><figure><img loading="lazy" src="img/bone/Spike_02-U.png" alt="Spike_02-U.png"></figure><figure><img loading="lazy" src="img/bone/Spike_03.png" alt="Spike_03.png"></figure></div></div><div class="block"><h3>Keys and doors</h3><div class="grid g3 dk"><figure><img loading="lazy" src="img/bone/Key_01.png" alt="Key"><figcaption><span class="tag">Key</span></figcaption></figure><figure><img loading="lazy" src="img/bone/Door_01.png" alt="Door"><figcaption><span class="tag">Door</span></figcaption></figure><figure><img loading="lazy" src="img/bone/Press-E-Placeholder.png" alt="Interact prompt"><figcaption><span class="tag">Interact prompt</span></figcaption></figure></div></div></section><section class="sec"><div class="sec-head"><span class="num">05</span><h2>UI</h2></div><p class="lede">The menus use the same bones: a skull for Start, a jaw for Quit, and scratchy hand-drawn lettering for the title.</p><div class="grid g3 dk"><figure><img loading="lazy" src="img/bone/Title-Official.png" style="background:#8E8E92" alt="Title"><figcaption><span class="tag">Title</span></figcaption></figure><figure><img loading="lazy" src="img/bone/Title-demo.png" style="background:#8E8E92" alt="Demo title"><figcaption><span class="tag">Demo title</span></figcaption></figure><figure><img loading="lazy" src="img/bone/UI-Start-01.png" alt="Start"><figcaption><span class="tag">Start</span></figcaption></figure><figure><img loading="lazy" src="img/bone/UI-Quit-01.png" alt="Quit"><figcaption><span class="tag">Quit</span></figcaption></figure><figure><img loading="lazy" src="img/bone/UI-Control-Menu.png" alt="Controls"><figcaption><span class="tag">Controls</span></figcaption></figure><figure><img loading="lazy" src="img/bone/UI-Control-01.png" alt="Controls button"><figcaption><span class="tag">Controls button</span></figcaption></figure><figure><img loading="lazy" src="img/bone/UI-Alarm.png" alt="Alert"><figcaption><span class="tag">Alert</span></figcaption></figure><figure><img loading="lazy" src="img/bone/UI-Demo-EndText.png" alt="Demo end"><figcaption><span class="tag">Demo end</span></figcaption></figure><figure><img loading="lazy" src="img/bone/UI-Credit-End.png" alt="Credits"><figcaption><span class="tag">Credits</span></figcaption></figure></div></section></div></section>
+<footer class="band" style="padding-block:24px"><div class="wrap"><a href="#games">← Back to games</a></div></footer>
+</main>
+
+<style>
+.cspage .sec{padding:56px 0 8px;border-top:1px solid var(--line)}
+.cspage .sec:first-child{border-top:0;padding-top:8px}
+.cspage .sec-head{display:flex;align-items:baseline;gap:14px}
+.cspage .num{font-family:"Pixelify Sans",sans-serif;color:var(--teal);font-size:20px}
+.cspage .sec h2{font-size:clamp(28px,3.4vw,40px);margin:0}
+.cspage .lede{color:var(--soft);max-width:46em;font-size:18px;margin:10px 0 28px}
+.cspage .block{margin:0 0 36px}
+.cspage .grid{display:grid;gap:14px;margin-bottom:14px}
+.cspage .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cspage .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cspage .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cspage figure{margin:0}
+.cspage figure img,.cspage video{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+.cspage video{aspect-ratio:16/9;background:#000}
+.cspage figcaption{margin-top:8px;color:var(--soft);font-size:14px;line-height:1.45}
+.cspage .tag{display:inline-block;margin-right:8px;padding:1px 8px;border-radius:6px;background:var(--panel);border:1px solid var(--line);color:var(--teal);font:500 13px "Pixelify Sans",sans-serif}
+.cspage table{border-collapse:collapse;width:100%;max-width:760px;font-size:15px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cspage th,.cspage td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left}
+.cspage th{font-family:"Pixelify Sans",sans-serif;font-weight:500;color:var(--soft)}
+.cspage .red{color:#C8312B;font-weight:600}
+@media(max-width:820px){.cspage .g3,.cspage .g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.cspage .g2{grid-template-columns:1fr}}
+</style>
+<main id="backroom" class="view cspage" hidden>
+<section class="band"><div class="wrap cs-head">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="#games">Games</a> / Backroom</nav>
+  <h1>Backroom</h1>
+  <p class="lead">A walk through a lived-in room that opens into empty, endless yellow rooms. A Backrooms-style scene recreated in Unity and cut into a short video.</p>
+  <dl class="info"><div><dt>Role</dt><dd>Solo: scene recreation, lighting, camera, edit</dd></div><div><dt>Engine</dt><dd>Unity 6 (HDRP)</dd></div><div><dt>Tools</dt><dd>DaVinci Resolve</dd></div><div><dt>Class</dt><dd>AET 357 Solo Studio, "5 in 5"</dd></div><div><dt>Format</dt><dd>Video walkthrough</dd></div><div><dt>Date</dt><dd>Sep 2026</dd></div></dl>
+  
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+<section class="sec"><div class="sec-head"><span class="num">01</span><h2>Showcase</h2></div><p class="lede">The final cut: start in a small, cluttered room, then step through into the empty rooms.</p><div class="block"><video controls playsinline preload="metadata" poster="img/backroom/shot_9.jpg"><source src="img/backroom/showcase.mp4" type="video/mp4"></video></div><div class="grid g3"><figure><img loading="lazy" src="img/backroom/shot_3.jpg" alt="shot_3.jpg"></figure><figure><img loading="lazy" src="img/backroom/shot_9.jpg" alt="shot_9.jpg"></figure><figure><img loading="lazy" src="img/backroom/shot_14.jpg" alt="shot_14.jpg"></figure><figure><img loading="lazy" src="img/backroom/shot_22.jpg" alt="shot_22.jpg"></figure><figure><img loading="lazy" src="img/backroom/shot_33.jpg" alt="shot_33.jpg"></figure><figure><img loading="lazy" src="img/backroom/shot_46.jpg" alt="shot_46.jpg"></figure></div></section><section class="sec"><div class="sec-head"><span class="num">02</span><h2>Process</h2></div><p class="lede">I matched a reference video shot by shot: built the rooms and lighting in Unity, recorded the camera walkthrough, then cut and speed-ramped it in DaVinci Resolve.</p><div class="grid g2"><figure><img loading="lazy" src="img/backroom/unity.jpg" alt="Unity: The scene in Unity: separate bedroom and bathroom models, ceiling lights and light switches."><figcaption><span class="tag">Unity</span>The scene in Unity: separate bedroom and bathroom models, ceiling lights and light switches.</figcaption></figure><figure><img loading="lazy" src="img/backroom/resolve.jpg" alt="DaVinci Resolve: The edit in DaVinci Resolve, with speed ramps on the walkthrough clips."><figcaption><span class="tag">DaVinci Resolve</span>The edit in DaVinci Resolve, with speed ramps on the walkthrough clips.</figcaption></figure></div></section></div></section>
+<footer class="band" style="padding-block:24px"><div class="wrap"><a href="#games">← Back to games</a></div></footer>
+</main>
+<main id="negative-space" class="view cspage" hidden>
+<section class="band"><div class="wrap cs-head">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="#games">Games</a> / Negative Space</nav>
+  <h1>Negative Space</h1>
+  <p class="lead">A walk-in installation about information that depends on where you stand. Proposed for the NXNE Art Program, and built as a walkable Unity prototype.</p>
+  <dl class="info"><div><dt>Role</dt><dd>Solo: concept, design, proposal</dd></div><div><dt>Type</dt><dd>Installation proposal</dd></div><div><dt>Prototype</dt><dd>Unity walkthrough</dd></div><div><dt>Class</dt><dd>AET 357 Solo Studio</dd></div><div><dt>Site</dt><dd>White room, 20' × 20' × 9'</dd></div><div><dt>Date</dt><dd>Oct – Nov 2026</dd></div></dl>
+  
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+<section class="sec"><div class="sec-head"><span class="num">01</span><h2>The room</h2></div><p class="lede">A matte white room with two systems: four anamorphic card suits printed in black vinyl, one in each corner, and a freestanding door frame in the middle holding two head-tracked displays. Inspired by Superliminal, a first-person puzzle game built on forced perspective. Every image here is rendered from the prototype.</p><div class="block"><video controls playsinline preload="metadata" poster="img/negative/01_hero_entrance_view.jpg"><source src="img/negative/showcase.mp4" type="video/mp4"></video><p class="lede" style="margin:8px 0 0;font-size:14px">Prototype walkthrough recorded in Unity.</p></div><div class="block"><figure><img loading="lazy" src="img/negative/01_hero_entrance_view.jpg" alt="The view from the entrance."><figcaption>The view from the entrance.</figcaption></figure></div><div class="grid g2"><figure><img loading="lazy" src="img/negative/08_overview_cutaway.jpg" style="aspect-ratio:16/9;object-fit:contain" alt="Cutaway: a suit in each corner, a viewing point on each diagonal, the door at the centre."><figcaption>Cutaway: a suit in each corner, a viewing point on each diagonal, the door at the centre.</figcaption></figure><figure><img loading="lazy" src="img/negative/09_floorplan_topdown.jpg" style="aspect-ratio:16/9;object-fit:contain" alt="Floor plan, top down."><figcaption>Floor plan, top down.</figcaption></figure></div></section><section class="sec"><div class="sec-head"><span class="num">02</span><h2>Anamorphic suits</h2></div><p class="lede">Each suit is projected from one marked eye position, so it only reads as a clean, flat symbol from its floor disc. From anywhere else it skews and stretches across the corner.</p><div class="grid g4"><figure><img loading="lazy" src="img/negative/06_sweetspot_diamond.jpg" alt="Diamond"><figcaption><span class="tag">Diamond</span></figcaption></figure><figure><img loading="lazy" src="img/negative/06_sweetspot_heart.jpg" alt="Heart"><figcaption><span class="tag">Heart</span></figcaption></figure><figure><img loading="lazy" src="img/negative/06_sweetspot_spade.jpg" alt="Spade"><figcaption><span class="tag">Spade</span></figcaption></figure><figure><img loading="lazy" src="img/negative/06_sweetspot_club.jpg" alt="Club"><figcaption><span class="tag">Club</span></figcaption></figure></div><div class="grid g2"><figure><img loading="lazy" src="img/negative/07_offangle_club.jpg" alt="Off angle: The club from off its viewing point."><figcaption><span class="tag">Off angle</span>The club from off its viewing point.</figcaption></figure><figure><img loading="lazy" src="img/negative/07_offangle_heart.jpg" alt="Off angle: The heart seen from beside the door frame."><figcaption><span class="tag">Off angle</span>The heart seen from beside the door frame.</figcaption></figure></div></section><section class="sec"><div class="sec-head"><span class="num">03</span><h2>The door</h2></div><p class="lede">A depth camera above each display tracks one viewer and renders the room from their eye, so the screen lines up with the real room and reads as an opening, not a screen. The two sides use different rules.</p><div class="grid g2"><figure><img loading="lazy" src="img/negative/02_door_red_reveal_A.jpg" alt="South side: Hearts and diamonds show in red: the colour the room itself hides."><figcaption><span class="tag">South side</span>Hearts and diamonds show in red: the colour the room itself hides.</figcaption></figure><figure><img loading="lazy" src="img/negative/03_door_red_reveal_B.jpg" alt="South side: From a second position, the diamond in red."><figcaption><span class="tag">South side</span>From a second position, the diamond in red.</figcaption></figure><figure><img loading="lazy" src="img/negative/04_door_inverted_A.jpg" alt="North side: The room with black and white swapped."><figcaption><span class="tag">North side</span>The room with black and white swapped.</figcaption></figure><figure><img loading="lazy" src="img/negative/05_door_inverted_B.jpg" alt="North side: Looking back toward the entrance, inverted."><figcaption><span class="tag">North side</span>Looking back toward the entrance, inverted.</figcaption></figure></div><div class="block"><table><thead><tr><th>Element</th><th>In the room</th><th>South display</th><th>North display</th></tr></thead><tbody><tr><td>Walls, floor, frame</td><td>White</td><td>White</td><td>Near-black</td></tr><tr><td>Spades, clubs</td><td>Black vinyl</td><td>Black</td><td>White</td></tr><tr><td>Hearts, diamonds</td><td>Black vinyl</td><td class="red">Red</td><td>White</td></tr></tbody></table></div></section><section class="sec"><div class="sec-head"><span class="num">04</span><h2>Feedback and limits</h2></div><p class="lede">In peer review, classmates agreed the piece fits the conference and the technology exists, but worried the built version would not look as good as the prototype. Head tracking only works for one viewer per screen, which the prototype shows directly.</p><div class="grid g2"><figure><img loading="lazy" src="img/negative/11_second_visitor_untracked_view.jpg" alt="A second visitor next to the door: the screen tracks them, so it looks misaligned to everyone else. The room is limited to two visitors."><figcaption>A second visitor next to the door: the screen tracks them, so it looks misaligned to everyone else. The room is limited to two visitors.</figcaption></figure><figure><img loading="lazy" src="img/negative/10_back_club_through_door.jpg" alt="The club through the north display."><figcaption>The club through the north display.</figcaption></figure></div></section></div></section>
+<footer class="band" style="padding-block:24px"><div class="wrap"><a href="#games">← Back to games</a></div></footer>
+</main>
+
+<main id="abyss-hunt" class="view cspage" hidden>
+<section class="band"><div class="wrap cs-head">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="#games">Games</a> / Abyss Hunt</nav>
+  <h1>Abyss Hunt</h1>
+  <p class="lead">Sail into deeper, darker water and hunt leviathans with a Dead by Daylight–style skill check. Every catch is a skill check, and every trip out is a gamble.</p>
+  <dl class="info"><div><dt>Role</dt><dd>Solo: design, art, programming, level layout, UI, balancing</dd></div><div><dt>Engine</dt><dd>Unity 6, 2D URP, C#</dd></div><div><dt>Tools</dt><dd>Adobe Animate, DaVinci Resolve</dd></div><div><dt>Class</dt><dd>AET 334F Video Game Scripting I</dd></div><div><dt>Date</dt><dd>Nov – Dec 2026</dd></div></dl>
+  
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+<section class="sec"><div class="sec-head"><span class="num">01</span><h2>Gameplay</h2></div><p class="lede">You pilot a small boat out from a dock and spear creatures swimming beneath you. The further right you sail, the more dangerous the water gets. Sell the catch at the dock for better boats and spear upgrades, but if the ship sinks, everything in the hold is lost.</p><div class="block"><video controls playsinline preload="metadata" poster="img/abyss/shot4.jpg"><source src="img/abyss/gameplay.mp4" type="video/mp4"></video></div><div class="grid g2"><figure><img loading="lazy" src="img/abyss/shot1.jpg" alt="Throwing the spear in the Tendril Swamp."><figcaption>Throwing the spear in the Tendril Swamp.</figcaption></figure><figure><img loading="lazy" src="img/abyss/shot3.jpg" alt="A Crusher Leviathan with a giant crystal crab in the Crystal Deep."><figcaption>A Crusher Leviathan with a giant crystal crab in the Crystal Deep.</figcaption></figure></div></section><section class="sec"><div class="sec-head"><span class="num">02</span><h2>The skill check</h2></div><p class="lede">My proudest system. A cursor spins around a ring and coloured zones spawn ahead of it, each needing a different input: green left click, blue right click, purple three right clicks, gold space, and red in the final area. Hits fill a catch meter that drains over time.</p><div class="block read"><p>Every creature has its own cursor speed, meter size and drain rate, so balancing meant playing the check hundreds of times per creature. After professor feedback on the prototype, I added a short input lock after a miss so one mistake no longer cascades into failing the next zone, and widened the third purple segment so it can be hit consistently.</p></div></section><section class="sec"><div class="sec-head"><span class="num">03</span><h2>Three areas</h2></div><p class="lede">The ocean is split into three areas behind animated fog walls that only open for a high enough boat tier. Each has its own creatures, seabed depth, lighting and camera framing. 22 hand-drawn species in total.</p><div class="block"><table><thead><tr><th>Area</th><th>Look and feel</th><th>Unlock</th></tr></thead><tbody><tr><td>Tendril Swamp</td><td>Green, murky river water with vines and seaweed</td><td>Starting area</td></tr><tr><td>Crystal Deep</td><td>Bright blue ocean with crystals and crystallised sea life</td><td>Reinforced boat</td></tr><tr><td>Carcass Abyss</td><td>Near-black water; creatures only as silhouettes, lit by the boat's flashlight</td><td>Elite boat</td></tr></tbody></table></div><div class="grid g2"><figure><img loading="lazy" src="img/abyss/shot4.jpg" alt="The Carcass Abyss: the hardest area to get right, balancing an eerie mood with enough readability that finding leviathans isn't a chore."><figcaption>The Carcass Abyss: the hardest area to get right, balancing an eerie mood with enough readability that finding leviathans isn't a chore.</figcaption></figure><figure><img loading="lazy" src="img/abyss/shot5.jpg" alt="The Tendril Swamp without UI."><figcaption>The Tendril Swamp without UI.</figcaption></figure></div></section><section class="sec"><div class="sec-head"><span class="num">04</span><h2>Progression and risk</h2></div><p class="lede">Three boats (Rookie, Reinforced, Elite) each with their own health, hold weight limit and repair fee. Four spear upgrades with three tiers each change the skill check itself: more meter per hit, slower cursor, higher starting meter, slower drain.</p><div class="grid g2"><figure><img loading="lazy" src="img/abyss/shot2.jpg" alt="The dock shop, with an upgrade tooltip."><figcaption>The dock shop, with an upgrade tooltip.</figcaption></figure></div><div class="block read"><p>The hold has no value until it's sold at the dock, and sinking loses all of it (but not your savings). The starter boat is always free to repair, so the player can never get hard-stuck. Buoys and a lighthouse add paid fast travel, and a catch journal shows uncaught species as "???" silhouettes.</p></div></section><section class="sec"><div class="sec-head"><span class="num">05</span><h2>How it was built</h2></div><p class="lede">Rigidbody boat physics (buoyancy, a propeller point, a low keel, max 8° tilt), a physics spear that arcs and slows underwater, ScriptableObject boats and upgrades, weighted spawners per area, systems talking through UnityEvents, separate input maps for sailing, skill check, journal and UI, and async scene loading with the meter art as a loading bar.</p><div class="block read"><p>Polish: a title screen built from a slice of the swamp with skull buttons under the water, a hand-drawn death screen, blood mist on every hit, bloom, vignette and film grain, and screen shake on a miss. Next steps would be sound effects and music, and unique behaviours for each leviathan.</p></div></section></div></section>
+<footer class="band" style="padding-block:24px"><div class="wrap"><a href="#games">← Back to games</a></div></footer>
+</main>
+<main id="level-design" class="view cspage" hidden>
+<section class="band"><div class="wrap cs-head">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="#games">Games</a> / Level Design</nav>
+  <h1>Level Design</h1>
+  <p class="lead">Four level design projects, from reverse-engineering Super Mario Bros. World 1-1 to a decorated 3D level in Unity.</p>
+  <dl class="info"><div><dt>Role</dt><dd>Solo: level design, layout, playtesting</dd></div><div><dt>Engines</dt><dd>Construct 3, Unity</dd></div><div><dt>Tools</dt><dd>Draw.io, Icograms</dd></div><div><dt>Class</dt><dd>AET 334C Level Design</dd></div><div><dt>Date</dt><dd>Feb – May 2026</dd></div></dl>
+  <div class="btns"><a class="btn" href="img/leveldesign/Elvis-Lee-Level-Design-Portfolio.pdf" target="_blank" rel="noopener">Open the full PDF</a></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+<section class="sec"><div class="sec-head"><span class="num">01</span><h2>First 2D level design</h2></div><p class="lede">Analyzing Super Mario Bros. World 1-1 showed how environmental cues teach core mechanics through "invisible tutorials". The goal was an introductory level that builds a beginner's confidence: safe to explore at first, then risks that feel rewarding rather than punishing.</p><div class="block"><figure><img loading="lazy" src="img/leveldesign/raw/w11-map.jpg" alt="Analysis: World 1-1 mapped out, with a legend for every element."><figcaption><span class="tag">Analysis</span>World 1-1 mapped out, with a legend for every element.</figcaption></figure></div><div class="block"><figure><img loading="lazy" src="img/leveldesign/raw/first-level.jpg" alt="Design: My first 2D level, using the same language."><figcaption><span class="tag">Design</span>My first 2D level, using the same language.</figcaption></figure></div></section><section class="sec"><div class="sec-head"><span class="num">02</span><h2>3-level 2D platformer</h2></div><p class="lede">Planned three levels in Draw.io, then built them in Construct 3 with a pre-made package. Playtesting showed I hadn't accounted for the camera's viewport, so some sections hid the cues and platforms players needed to see.</p><div class="grid g3 fit"><figure><img loading="lazy" src="img/leveldesign/raw/plat-l1.jpg" alt="Level 1 plan"><figcaption><span class="tag">Level 1 plan</span></figcaption></figure><figure><img loading="lazy" src="img/leveldesign/raw/plat-l2.jpg" alt="Level 2 plan"><figcaption><span class="tag">Level 2 plan</span></figcaption></figure><figure><img loading="lazy" src="img/leveldesign/raw/plat-l3.jpg" alt="Level 3 plan"><figcaption><span class="tag">Level 3 plan</span></figcaption></figure></div><div class="grid g3"><figure><img loading="lazy" src="img/leveldesign/raw/c3-a.jpg" alt="c3-a.jpg"></figure><figure><img loading="lazy" src="img/leveldesign/raw/c3-b.jpg" alt="c3-b.jpg"></figure><figure><img loading="lazy" src="img/leveldesign/raw/c3-c.jpg" alt="c3-c.jpg"></figure></div><p class="lede" style="font-size:14px;margin-top:-4px">The three levels built in Construct 3.</p></section><section class="sec"><div class="sec-head"><span class="num">03</span><h2>Cave Runner metroidvania</h2></div><p class="lede">A macro map first, then collision tiles to lock the layout, then the decorative tileset once playtesting confirmed it worked.</p><div class="grid g3 fit"><figure><img loading="lazy" src="img/leveldesign/raw/macro-map.jpg" alt="Macro map: Macro map: planning the whole scope first made building much faster."><figcaption><span class="tag">Macro map</span>Macro map: planning the whole scope first made building much faster.</figcaption></figure><figure><img loading="lazy" src="img/leveldesign/raw/tilemap-collision.jpg" alt="Tilemap: Collision tiles establish the layout."><figcaption><span class="tag">Tilemap</span>Collision tiles establish the layout.</figcaption></figure><figure><img loading="lazy" src="img/leveldesign/raw/tilemap-final.jpg" alt="Tilemap: Decorative tileset applied after playtesting."><figcaption><span class="tag">Tilemap</span>Decorative tileset applied after playtesting.</figcaption></figure></div><div class="block"><figure><img loading="lazy" src="img/leveldesign/raw/change-hornets.jpg" alt="Change: Playtesters' main complaint: hornets phased through the floor and blocked the exit. Repositioning the spawners made the challenge avoidable."><figcaption><span class="tag">Change</span>Playtesters' main complaint: hornets phased through the floor and blocked the exit. Repositioning the spawners made the challenge avoidable.</figcaption></figure></div><div class="grid g2"><figure><img loading="lazy" src="img/leveldesign/raw/change-2.jpg" alt="Change: Smaller layout adjustments for flow."><figcaption><span class="tag">Change</span>Smaller layout adjustments for flow.</figcaption></figure><figure><img loading="lazy" src="img/leveldesign/raw/change-3.jpg" alt="Change"><figcaption><span class="tag">Change</span></figcaption></figure></div><div class="grid g2 fit"><figure><img loading="lazy" src="img/leveldesign/raw/cave-final.jpg" alt="Final look"><figcaption><span class="tag">Final look</span></figcaption></figure><figure><img loading="lazy" src="img/leveldesign/raw/cave-ingame.jpg" alt="In game"><figcaption><span class="tag">In game</span></figcaption></figure></div></section><section class="sec"><div class="sec-head"><span class="num">04</span><h2>3D Game Kit level</h2></div><p class="lede">Built with Unity's The Explorer: 3D Game Kit. I sketched the layout in Icograms first; after feedback, the only change was adding checkpoints. Class time skipped whiteboxing, so the 3D sketch guided building straight with final assets.</p><div class="block"><figure><img loading="lazy" src="img/leveldesign/raw/kit-sketch.jpg" alt="Design sketch: The full 3D sketch: start, enemy groups, gates, moving platforms and the arena under the giant tree."><figcaption><span class="tag">Design sketch</span>The full 3D sketch: start, enemy groups, gates, moving platforms and the arena under the giant tree.</figcaption></figure></div><div class="grid g2 fit"><figure><img loading="lazy" src="img/leveldesign/raw/kit-build-5.jpg" alt="Sketch"><figcaption><span class="tag">Sketch</span></figcaption></figure><figure><img loading="lazy" src="img/leveldesign/raw/kit-build-6.jpg" alt="Built"><figcaption><span class="tag">Built</span></figcaption></figure><figure><img loading="lazy" src="img/leveldesign/raw/kit-build-7.jpg" alt="Sketch"><figcaption><span class="tag">Sketch</span></figcaption></figure><figure><img loading="lazy" src="img/leveldesign/raw/kit-build-8.jpg" alt="Built"><figcaption><span class="tag">Built</span></figcaption></figure><figure><img loading="lazy" src="img/leveldesign/raw/kit-build-9.jpg" alt="Sketch"><figcaption><span class="tag">Sketch</span></figcaption></figure><figure><img loading="lazy" src="img/leveldesign/raw/kit-build-10.jpg" alt="Built"><figcaption><span class="tag">Built</span></figcaption></figure></div><div class="grid g3 fit"><figure><img loading="lazy" src="img/leveldesign/raw/kit-build-4.jpg" alt="Sketch: The arena under the giant tree, where the player drops in."><figcaption><span class="tag">Sketch</span>The arena under the giant tree, where the player drops in.</figcaption></figure><figure><img loading="lazy" src="img/leveldesign/raw/kit-build-2.jpg" alt="Built"><figcaption><span class="tag">Built</span></figcaption></figure><figure><img loading="lazy" src="img/leveldesign/raw/kit-build-3.jpg" alt="Built"><figcaption><span class="tag">Built</span></figcaption></figure></div><div class="block read"><p>The giant tree at the end works as a landmark that's always visible, so players know where they're heading. Early sections lean on natural assets like vegetation and terrain, later ones on structural prefabs, so the player can tell they've moved into a new area. I also moved the tree in the final build to fix a rendering issue from scaling it past its intended size.</p></div><div class="grid g2"><figure><img loading="lazy" src="img/leveldesign/raw/kit-final-1.jpg" alt="Final look"><figcaption><span class="tag">Final look</span></figcaption></figure><figure><img loading="lazy" src="img/leveldesign/raw/kit-final-2.jpg" alt="Final look"><figcaption><span class="tag">Final look</span></figcaption></figure></div><div class="grid g2"><figure><img loading="lazy" src="img/leveldesign/kit-shot.jpg" alt="In engine"><figcaption><span class="tag">In engine</span></figcaption></figure><figure><img loading="lazy" src="img/leveldesign/kit-chests.jpg" alt="In engine: Breakable chests along the path."><figcaption><span class="tag">In engine</span>Breakable chests along the path.</figcaption></figure></div></section></div></section>
+<footer class="band" style="padding-block:24px"><div class="wrap"><a href="#games">← Back to games</a></div></footer>
+</main>
+<main id="art-pipeline" class="view cspage" hidden>
+<section class="band"><div class="wrap cs-head">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="#games">Games</a> / Video Game Art Pipeline</nav>
+  <h1>Video Game Art Pipeline</h1>
+  <p class="lead">Three projects from my game art pipeline class: a 2D platformer level, a 3D desert scene lit by fire, and a dark basement escape built around a bedroom hub.</p>
+  <dl class="info"><div><dt>Role</dt><dd>Solo: environment art, level, lighting</dd></div><div><dt>Engines</dt><dd>Unity, Unreal Engine</dd></div><div><dt>Tools</dt><dd>Blender, Substance Painter</dd></div><div><dt>Class</dt><dd>Video Game Art Pipeline</dd></div><div><dt>Date</dt><dd>Feb – Apr 2026</dd></div></dl>
+  
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+<section class="sec"><div class="sec-head"><span class="num">01</span><h2>Platformer level</h2></div><p class="lede">A dark 2D platformer level: climb through a ruined cave with a charge bar above the player.</p><div class="block"><video controls playsinline preload="metadata" poster="img/vgap/platformer.jpg"><source src="img/vgap/platformer.mp4" type="video/mp4"></video></div></section><section class="sec"><div class="sec-head"><span class="num">02</span><h2>Midterm project</h2></div><p class="lede">A 3D desert at night where fire is the light source: carry it between torches and fire pits to burn through obstacles.</p><div class="block"><video controls playsinline preload="metadata" poster="img/vgap/midterm.jpg"><source src="img/vgap/midterm.mp4" type="video/mp4"></video></div></section><section class="sec"><div class="sec-head"><span class="num">03</span><h2>Final project</h2></div><p class="lede">A basement escape in Unreal Engine: collect two fuses in the dark to power the way out.</p><div class="block"><video controls playsinline preload="metadata" poster="img/vgap/final.jpg"><source src="img/vgap/final.mp4" type="video/mp4"></video></div></section><section class="sec"><div class="sec-head"><span class="num">04</span><h2>Art design document</h2></div><p class="lede">The planned hub: a small windowless bedroom with a bathroom and closet, built to real-world metric scale. Interacting with items in it would take the player to a level. Furniture is a mix of my own Blender models and Sketchfab models, with PBR materials.</p><div class="grid g2"><figure><img loading="lazy" src="img/vgap/bedroom-scale.jpg" alt="Top-down layout with real-world measurements." style="aspect-ratio:16/9;object-fit:contain"><figcaption>Top-down layout with real-world measurements.</figcaption></figure><figure><img loading="lazy" src="img/backroom/shot_9.jpg" alt="The room built in 3D in Unity." style="aspect-ratio:16/9;object-fit:cover"><figcaption>The room built in 3D in Unity.</figcaption></figure></div></section></div></section>
+<footer class="band" style="padding-block:24px"><div class="wrap"><a href="#games">← Back to games</a></div></footer>
+</main>
+<style>.cspage .read p{color:var(--soft);max-width:46em}.cspage .fit img{aspect-ratio:4/3;object-fit:contain;background:#fff}.cspage .pixelart img{image-rendering:pixelated;aspect-ratio:1/1;object-fit:contain;background:#F2EEF8;padding:18px}</style>
+<style>
+.site-foot{border-top:1px solid var(--line);padding-block:28px}
+.site-foot .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+.links{display:flex;flex-wrap:wrap;gap:6px 18px}
+.links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--ink);text-decoration:none}
+.links a:hover{color:var(--teal)}
+.contact{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.contact .px{color:var(--ink)}
+</style>
+<footer class="band site-foot"><div class="wrap">
+  <span class="px">Elvis Lee <span class="alias">/ Kutaru</span></span>
+  <nav class="links" aria-label="Contact and profiles">
+    <a href="mailto:elvis.cj.lee05@gmail.com"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18v12H3z M3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="px">elvis.cj.lee05@gmail.com</span></a>
+    <a href="https://www.linkedin.com/in/kutaru"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="px">LinkedIn</span></a>
+    <a href="https://www.youtube.com/@kutaruuu"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg><span class="px">YouTube</span></a>
+    <a href="https://kutaruuu.itch.io/"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9l2-5h12l2 5v2a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0zM5 12v7h14v-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="px">itch.io</span></a>
+  </nav>
+</div></footer>
+
+<style>
+.lb{position:fixed;inset:0;z-index:20;background:rgba(5,6,8,.92);display:grid;place-items:center;padding:24px}
+.lb[hidden]{display:none}
+.lb img{max-height:88vh;width:auto;border-radius:6px}
+.lb button{position:absolute;top:12px;right:12px;min-width:44px;min-height:44px;border-radius:8px;border:0;background:#fff;color:#22262B;font-size:20px;cursor:pointer}
+</style>
+<div class="pop" id="pop" aria-hidden="true"><div class="ph" id="poph"></div><div class="pm" id="popm"></div><div class="pi" id="popi"><img id="popimg" alt=""></div><div class="pd" id="popd"></div></div>
+<div class="lb" id="lb" hidden><img id="lbimg" alt=""><button type="button" id="lbx" aria-label="Close">×</button></div>
+
+<script>
+{
+const folders={
+ 'college':{name:'College',desc:'UT Austin, Arts and Entertainment Technologies.',cats:[
+  {name:'Aseprite',pixel:true,items:[['hero.gif','Pixel-art self portrait','Animated pixel art']]},
+  {name:'Adobe Animate',items:[['anim/turnaround.gif','Knight turnaround','Animation · Mar 2026'],['anim/lip-sync.mp4','Knight lip sync','Animation · Apr 2026']]}]},
+ 'high-school':{name:'High school',desc:'Grouped by how each piece was made.',cats:[
+  {name:'Adobe Illustrator',items:[['goatiator.jpg','Goatiator','Movie poster'],['semiconductor.jpg','Semiconductor','Lecture series poster'],['the-boys.jpg','The Boys','TV poster'],['polar.jpg','Climate poster','Poster'],['winter.jpg','Winter','Poster'],['snake.jpg','Snake','Geometric illustration'],['shark.jpg','Shark','Geometric illustration']]},
+  {name:'Adobe Photoshop',wide:true,items:[['bg1.jpg','Red sky over water','Background art'],['bg2.jpg','Toy shelf','Background art'],['bg3.jpg','Dark ruins','Background art']]},
+  {name:'Traditional drawing',items:[['skull.jpg','Skull','Pencil and colored pencil'],['csm.jpg','Character sketch','Ink'],['mashup.jpg','Character mash-up','Pencil'],['persp1.jpg','Perspective drawing 1','Pencil'],['persp2.jpg','Perspective drawing 2','Pencil'],['persp3.jpg','Perspective drawing 3','Pencil']]}]}};
+const games=[
+ ['#mini-fishing-game','cover-fishing.png;background-size:115%;background-position:100% 30%','Mini Fishing Game','Clicker · Unity · Solo','Click fish, drag them to the net, blow up the tank with TNT. Rebuilt with new weapons.','fish-first.jpg,fish-puffer.jpg,fish-tnt.jpg,fish-late.jpg','Sep 2026, rebuilt Dec 2026'],
+ ['#abyss-hunt','abyss/cover.jpg;background-position:82% 50%','Abyss Hunt','Hunting · Unity · Solo','Hunt leviathans in deeper, darker water with a Dead by Daylight–style skill check.','abyss/shot1.jpg,abyss/shot3.jpg,abyss/shot2.jpg,abyss/shot4.jpg','Nov – Dec 2026'],
+ ['#mimic-adventure','cover-mimic.png;background-size:124%;background-position:50% 0%','Mimic Adventure','Platformer · Unity · Solo','A mimic chest explores a crystal cave. Animated from sketch to Unity.','mimic/img/shot_02_jump_toward_worm.jpg,mimic/img/shot_04_glide.jpg,mimic/img/shot_03_item_box_burst.jpg,mimic/img/shot_06_worm_stomp.jpg','Sep – Nov 2026'],
+ ['#bone','cover-bone.png','Bone (Demo)','Platformer · Unity · Solo','A skull wakes up in a dark world made of bones and has to escape.','bone/ss1.jpg,bone/ss2.jpg,bone/ss3.jpg','Jan – Feb 2026'],
+ ['#level-design','leveldesign/raw/kit-final-1.jpg','Level Design','Construct 3 · Unity','From World 1-1 analysis to a decorated 3D level.','leveldesign/raw/kit-sketch.jpg,leveldesign/raw/cave-final.jpg,leveldesign/raw/kit-final-2.jpg','Feb – May 2026'],
+ ['#art-pipeline','vgap/midterm.jpg','Video Game Art Pipeline','Environment art · Unity · Unreal','A 2D platformer level, a fire-lit desert and a basement escape.','vgap/platformer.jpg,vgap/midterm.jpg,vgap/final.jpg','Feb – Apr 2026'],
+ ['#negative-space','negative/01_hero_entrance_view.jpg','Negative Space','Installation proposal · Unity prototype','A white room where what you see depends on where you stand.','negative/02_door_red_reveal_A.jpg,negative/06_sweetspot_heart.jpg,negative/04_door_inverted_A.jpg','Oct – Nov 2026'],
+ ['#backroom','backroom/shot_9.jpg','Backroom','Scene recreation · Unity · Video','A lived-in room that opens into empty, endless yellow rooms.','backroom/shot_3.jpg,backroom/shot_14.jpg,backroom/shot_33.jpg','Sep 2026'],
+ ['https://kutaruuu.itch.io/','cover-umbra.png','Umbra v2.1','Platformer','','','']];
+const gameTile=([href,cov,title,meta,desc,shots,date])=>`<a class="hc" href="${href}" data-t="${title}" data-m="${meta}${date?' · '+date:''}" data-d="${desc}" data-s="${shots}"><div class="cov" style="background-image:url(img/${cov.split(';')[0]});${cov.split(';').slice(1).join(';')}"></div><div class="ov"><b>${title}</b><span>${meta}${date?' · '+date:''}</span>${desc?`<small>${desc}</small>`:''}</div></a>`;
+document.querySelectorAll('[data-games]').forEach(el=>el.innerHTML=games.map(gameTile).join(''));
+{const gc=document.getElementById('gcount');if(gc)gc.textContent=games.length+' projects';}
+const count=f=>f.cats.reduce((n,c)=>n+c.items.length,0);
+const folderCard=([key,f])=>{const all=f.cats.flatMap(c=>c.items).filter(([img])=>!img.endsWith('.mp4'));const peek=[0,1,2].map(i=>all[i%all.length]);return `<a class="folder" href="#art-${key}"><div class="box"><div class="peek">${peek.map(([img,c])=>`<img src="img/${img}" alt="" loading="lazy">`).join('')}</div><div class="meta"><h3>${f.name}</h3><span>${count(f)} ${count(f)===1?'piece':'pieces'}</span></div><p>${f.cats.map(c=>c.name).join(', ')}</p></div></a>`};
+document.querySelectorAll('[data-folders]').forEach(el=>el.innerHTML=Object.entries(folders).map(folderCard).join(''));
+const fig=([f,c,t])=>`<figure class="hc" data-t="${c}" data-m="${t||''}">${f.endsWith('.mp4')?`<video src="img/${f}" autoplay muted loop playsinline aria-label="${c}"></video>`:`<button type="button" class="zoom" aria-label="Open ${c}"><img src="img/${f}" alt="${c}" loading="lazy"></button>`}<figcaption class="ov"><b>${c}</b>${t?`<span>${t}</span>`:''}</figcaption></figure>`;
+let curFolder=null,curCat='All';
+const renderFolder=()=>{const f=folders[curFolder];if(!f)return;
+ document.getElementById('fname').textContent=f.name;document.getElementById('ftitle').textContent=f.name;document.getElementById('fdesc').textContent=f.desc;
+ const names=['All',...f.cats.map(c=>c.name)];
+ document.getElementById('chips').innerHTML=f.cats.length>1?names.map(n=>`<button type="button" class="chip" data-cat="${n}" aria-pressed="${n===curCat}">${n}${n==='All'?'':` (${f.cats.find(c=>c.name===n).items.length})`}</button>`).join(''):'';
+ document.getElementById('cats').innerHTML=f.cats.filter(c=>curCat==='All'||c.name===curCat).map(c=>`<section class="cat"><div class="cat-h"><h2>${c.name}</h2><span>${c.items.length} ${c.items.length===1?'piece':'pieces'}</span></div><div class="grid${c.wide?' wide':''}${c.pixel?' pixel':''}">${c.items.map(fig).join('')}</div></section>`).join('')};
+document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;curCat=b.dataset.cat;renderFolder()});
+
+const goals=[
+ ['Less clicking','Weapons you click, hold or charge, so your hand isn\'t doing the same thing for an hour.'],
+ ['TNT stays special','A skill on a cooldown instead of something you buy and spam.'],
+ ['Clean catching','Dead fish stop piling onto live ones, and the net is easier to use.'],
+ ['Fish with more life','New pixel-art fish with more animation frames.']];
+document.getElementById('goals').innerHTML=goals.map(([t,d])=>`<li><b>${t}</b><span>${d}</span></li>`).join('');
+
+const ba=[
+ ['Weapons and controls','fish-first.jpg','Every attack was a single click, so a long session meant thousands of clicks.','Weapons with click, hold and charge controls, switched with keys 1 to 4.','Changing how you attack changes how the game feels in your hand, and it cuts down on fatigue.'],
+ ['TNT','fish-tnt.jpg','TNT was bought with money, so the late game turned into buying and dropping TNT over and over.','TNT becomes a skill with a cooldown.','The explosion was the best moment in the game; a cooldown keeps it a highlight instead of the only strategy.'],
+ ['Catching','fish-puffer.jpg','Dead fish piled on top of live ones, and dragging them to the net got annoying.','Dead fish no longer block live fish, and selling them takes less dragging.','Removing friction keeps the focus on the fun part: taking fish down.'],
+ ['Fish art','fish-late.jpg','Hand-drawn fish with few animation frames.','Redrawn as pixel art with more frames.','Pixel art lets me animate more fish in the time I have, in a style that matches my other games.']];
+document.getElementById('ba').innerHTML=ba.map(([t,img,b,a,w])=>`<div><div class="pair"><figure><img src="img/${img}" alt="Original: ${t}" loading="lazy"><figcaption>Before</figcaption></figure><figure class="after"><div class="todo">New build screenshot</div><figcaption>After</figcaption></figure></div><div class="callout"><h3>${t}</h3><p><b>What changed.</b> ${b} Now: ${a}</p><p><b>Why.</b> ${w}</p></div></div>`).join('');
+
+const views=[...document.querySelectorAll('.view')];
+const show=()=>{let id=location.hash.slice(1);if(id.startsWith('art-')&&folders[id.slice(4)]){if(curFolder!==id.slice(4)){curFolder=id.slice(4);curCat='All'}renderFolder();id='art-folder'}const v=views.find(x=>x.id===id&&x.id!=='art-folder'||(id==='art-folder'&&x.id==='art-folder'))||views[0];views.forEach(x=>x.hidden=x!==v);document.querySelectorAll('.nav a[data-v]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===(['mini-fishing-game','mimic-adventure','bone','backroom','negative-space','abyss-hunt','level-design','art-pipeline'].includes(v.id)?'games':v.id==='art-folder'?'art':v.id)));window.scrollTo(0,0)};
+window.addEventListener('hashchange',show);show();
+document.querySelectorAll('[data-jump]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(location.hash&&location.hash!=='#home'){location.hash='home'}setTimeout(()=>document.getElementById(a.dataset.jump).scrollIntoView(),30)}));
+
+const pop=document.getElementById('pop');
+const hov=matchMedia('(hover:hover)').matches,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=null;
+const place=c=>{const r=c.getBoundingClientRect(),W=270,g=14;let x=r.right+g,y=Math.max(8,Math.min(r.top+16,innerHeight-pop.offsetHeight-8));if(x+W>innerWidth-8)x=r.left-g-W;if(x<8){x=Math.max(8,r.left);y=Math.min(r.bottom+8,innerHeight-pop.offsetHeight-8)}pop.style.left=x+'px';pop.style.top=y+'px'};
+let rot=null;const pi=document.getElementById('popi'),pimg=document.getElementById('popimg');
+const open=c=>{cur=c;const t=c.dataset.t||'',m=c.dataset.m||'',d=c.dataset.d||'',sh=(c.dataset.s||'').split(',').filter(Boolean);document.getElementById('poph').textContent=t;document.getElementById('popm').textContent=m;const pd=document.getElementById('popd');pd.textContent=d;pd.hidden=!d;pi.hidden=!sh.length;clearInterval(rot);if(sh.length){let k=0;pimg.src='img/'+sh[0];if(sh.length>1&&!still)rot=setInterval(()=>{k=(k+1)%sh.length;pimg.src='img/'+sh[k]},1600)}pop.classList.add('on');place(c)};
+const shut=()=>{if(cur)cur.style.transform='';cur=null;clearInterval(rot);pop.classList.remove('on')};
+if(hov){
+ document.addEventListener('pointerover',e=>{const c=e.target.closest('.hc');if(c&&c!==cur){shut();open(c);if(!still)c.style.transform='perspective(900px) scale(1.05)'}});
+ document.addEventListener('pointermove',e=>{if(!cur)return;const r=cur.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;if(!still)cur.style.transform=`perspective(900px) scale(1.05) rotateX(${((0.5-py)*7).toFixed(2)}deg) rotateY(${((px-0.5)*7).toFixed(2)}deg)`});
+ document.addEventListener('pointerout',e=>{if(cur&&!cur.contains(e.relatedTarget))shut()});
+ document.addEventListener('focusin',e=>{const c=e.target.closest('.hc');if(c){shut();open(c)}});
+ document.addEventListener('focusout',e=>{if(cur&&!cur.contains(e.relatedTarget))shut()});
+ addEventListener('scroll',()=>{if(cur)place(cur)},{passive:true});
+ addEventListener('hashchange',shut);
+}
+const lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg');
+document.addEventListener('click',e=>{const z=e.target.closest('#cats .zoom');if(!z)return;const i=z.querySelector('img');lbimg.src=i.src;lbimg.alt=i.alt;lb.hidden=false});
+const close=()=>{lb.hidden=true};
+document.getElementById('lbx').addEventListener('click',close);
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+}
+</script>
+</body>
+</html>
