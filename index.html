@@ -232,33 +232,30 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 .read p{color:var(--soft)}
 .read h2{font-size:clamp(28px,3.2vw,36px);margin:8px 0 12px;color:var(--ink)}
 </style>
-<section class="band"><div class="wrap cs-head">
-  <nav class="crumb" aria-label="Breadcrumb"><a href="#games">Games</a> / Mini Fishing Game</nav>
-  <h1>Mini Fishing Game</h1>
-  <p class="lead">A small clicker set in a fish tank, made in about a day, then rebuilt to fix what made it tiring to play.</p>
-  <dl class="info">
-    <div><dt>Role</dt><dd>Solo: design, art</dd></div>
-    <div><dt>Engine</dt><dd>Unity 6, 2D URP</dd></div>
-    <div><dt>Tools</dt><dd>Aseprite (rebuild), Adobe Animate (original)</dd></div>
-    <div><dt>Class</dt><dd>AET 357 Solo Studio</dd></div>
-    <div><dt>Timeline</dt><dd>Original took 1 day; rebuild took over 2 weeks</dd></div>
-    <div><dt>Date</dt><dd>Sep 2026, rebuilt Dec 2026</dd></div>
-  </dl>
-  <div class="btns"><a class="btn" href="https://kutaruuu.itch.io/mini-fishing-game">Play the rebuild</a><a class="btn ghost" href="https://kutaruuu.itch.io/mini-fishing-game-legacy-ver">Play the original</a></div>
-  <div class="vid"><video src="img/fish-new/comparison.mp4" poster="img/fish-new/title.jpg" controls preload="metadata" playsinline style="display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000"></video></div>
-</div></section>
-
+<style>
+/* Page flow: numbered sections with room to breathe */
+#mini-fishing-game .mf-sec{padding-block:clamp(56px,8vw,96px);border-top:1px solid var(--line)}
+#mini-fishing-game .mf-head{display:flex;align-items:baseline;gap:14px;margin-bottom:10px}
+#mini-fishing-game .mf-num{font-family:"Pixelify Sans",sans-serif;font-size:20px;color:var(--teal)}
+#mini-fishing-game .mf-head h2{font-size:clamp(28px,3.4vw,40px);margin:0}
+#mini-fishing-game .mf-intro{color:var(--soft);max-width:44em;font-size:18px;margin:0 0 28px}
+#mini-fishing-game .read{max-width:44em}
+#mini-fishing-game .read p{color:var(--soft);line-height:1.7;margin:0 0 16px}
+#mini-fishing-game .read h3{font-size:22px;margin:0 0 10px}
+#mini-fishing-game .orig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
+#mini-fishing-game .orig img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+#mini-fishing-game .more{margin-top:34px}
+#mini-fishing-game .more summary{cursor:pointer;display:inline-block;font-family:"Pixelify Sans",sans-serif;font-size:18px;padding:10px 18px;border:1px solid var(--line);border-radius:99px;background:var(--panel);list-style:none}
+#mini-fishing-game .more summary::-webkit-details-marker{display:none}
+#mini-fishing-game .more[open] summary{margin-bottom:28px}
+@media(max-width:700px){#mini-fishing-game .orig{grid-template-columns:1fr}}
+</style>
 <style>
 .goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:0;padding:0;list-style:none}
 .goals li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
 .goals b{display:block;font-family:"Pixelify Sans",sans-serif;font-size:20px;margin-bottom:4px}
 .goals span{color:var(--soft);font-size:15px}
 </style>
-<section class="band" style="padding-top:0"><div class="wrap">
-  <div class="read"><h2>Design goals</h2><p>After replaying the original, I wrote down what wore me out as a player and turned each one into a goal for the rebuild.</p></div>
-  <ul class="goals" id="goals"></ul>
-</div></section>
-
 <style>
 .ba{display:grid;gap:28px}
 .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
@@ -273,11 +270,6 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 .callout b{color:var(--ink);font-weight:600}
 @media(max-width:700px){.pair,.callout{grid-template-columns:1fr}}
 </style>
-<section class="band" style="padding-top:0"><div class="wrap">
-  <div class="read"><h2>Before and after</h2><p>Each change, with the original on the left and the rebuild on the right.</p></div>
-  <div class="ba" id="ba"></div>
-</div></section>
-
 <style>
 .newgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .newgrid figure{margin:0}
@@ -286,16 +278,6 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 .newgrid figcaption b{color:var(--ink);font-weight:600}
 @media(max-width:700px){.newgrid{grid-template-columns:1fr}}
 </style>
-<section class="band" style="padding-top:0"><div class="wrap">
-  <div class="read"><h2>New in the rebuild</h2><p>Systems the original didn't have, built to give the clicking a goal.</p></div>
-  <div class="newgrid">
-    <figure><img src="img/fish-new/collection.jpg" alt="Collection screen with fish silhouettes" loading="lazy"><figcaption><b>Collections.</b> Catch every fish in a rarity to complete it. Fish you haven't caught show as silhouettes.</figcaption></figure>
-    <figure><img src="img/fish-new/control-room-linmo-ouye.jpg" alt="The control room with Linmo and Ou Ye" loading="lazy"><figcaption><b>Control room.</b> Linmo, the ship's hologram AI, sells slots, TNT and the boss bait. Ou Ye crafts weapons from money and fish materials.</figcaption></figure>
-    <figure><img src="img/fish-new/ouye-shop.jpg" alt="Ou Ye's weapon shop" loading="lazy"><figcaption><b>Crafting.</b> Uncommon fish drop Fish Eyes and rare fish drop Pearls, which go into stronger weapons.</figcaption></figure>
-    <figure><img src="img/fish-new/boss-fight.jpg" alt="Boss fight against the marbled eel" loading="lazy"><figcaption><b>Boss fight.</b> Finish every collection and buy bait from Linmo to summon the marbled eel, then take it down before the timer runs out.</figcaption></figure>
-  </div>
-</div></section>
-
 <style>
 .artset{display:grid;gap:34px}
 .artset h3{font-size:22px;margin:0 0 12px;font-family:"Pixelify Sans",sans-serif}
@@ -308,34 +290,97 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 @media(max-width:820px){.artgrid{grid-template-columns:repeat(min(var(--n,5),3),minmax(0,1fr))}}
 @media(max-width:520px){.artgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<section class="band" style="padding-top:0"><div class="wrap">
-  <div class="read"><h2>Art</h2><p>Everything in the rebuild is my own pixel art, drawn in Aseprite at 240×135 and exported at 10×.</p></div>
-  <div class="artset" id="fishart"></div>
-</div></section>
-
 <style>
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
 .two img{border-radius:10px;border:1px solid var(--line)}
 .lineup{border-radius:8px;image-rendering:pixelated;background:#fff;margin-top:12px;border:1px solid var(--line)}
 @media(max-width:760px){.two{grid-template-columns:1fr}}
 </style>
-<section class="band" style="padding-top:0"><div class="wrap two">
-  <div class="read"><h2>Process and decisions</h2>
-    <p>I made the original because I'd been playing a lot of fishing games, and a fishing game needs many different fish, which made it a good chance to experiment with designs.</p>
-    <p>The part I'm proudest of is the TNT. One explosion clears every fish in its radius, and it's the most satisfying moment in the game. In the rebuild it becomes a skill on a cooldown, so it stays special instead of turning into the whole late game.</p>
-    <p>Coding isn't my strongest skill, so the new weapons and fish are set up as data I can tune in the Unity editor instead of in code.</p>
-  </div>
-  <div><img src="img/fish-drop.jpg" alt="TNT dropping into a crowded tank"><img class="lineup" src="img/fish-lineup.jpg" alt="Lineup of the original hand-drawn fish, TNT and net"></div>
-</div></section>
-
 <style>
 .cut{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin:0;padding:0;list-style:none}
 .cut li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
 .cut b{display:block;font-family:"Pixelify Sans",sans-serif;font-size:20px;margin-bottom:6px}
 .cut span{color:var(--soft);font-size:15px;line-height:1.55}
 </style>
-<section class="band" style="padding-top:0"><div class="wrap">
-  <div class="read"><h2>Planned for the full game</h2><p>The prototype is Biome 1 of a planned ten-biome game. I designed more than I could build in two weeks, so these parts were written up and then cut to keep the prototype focused.</p></div>
+<section class="band"><div class="wrap cs-head">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="#games">Games</a> / Mini Fishing Game</nav>
+  <div class="mf-head"><span class="mf-num">01</span><span style="color:var(--soft)">The game</span></div>
+  <h1>Mini Fishing Game</h1>
+  <p class="lead">A small clicker set in a fish tank, made in about a day, then rebuilt to fix what made it tiring to play.</p>
+  <p class="lead" style="font-size:17px">Take down fish with your weapons, drag them into the net for money, craft stronger weapons, and complete every collection to summon the boss.</p>
+  <div class="vid"><video src="img/fish-new/comparison.mp4" poster="img/fish-new/title.jpg" controls preload="metadata" playsinline style="display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000"></video></div>
+  <dl class="info">
+    <div><dt>Role</dt><dd>Solo: design, art</dd></div>
+    <div><dt>Engine</dt><dd>Unity 6, 2D URP</dd></div>
+    <div><dt>Tools</dt><dd>Aseprite (rebuild), Adobe Animate (original)</dd></div>
+    <div><dt>Class</dt><dd>AET 357 Solo Studio</dd></div>
+    <div><dt>Timeline</dt><dd>Original took 1 day; rebuild took over 2 weeks</dd></div>
+    <div><dt>Date</dt><dd>Sep 2026, rebuilt Dec 2026</dd></div>
+  </dl>
+  <div class="btns"><a class="btn" href="https://kutaruuu.itch.io/mini-fishing-game">Play the rebuild</a><a class="btn ghost" href="https://kutaruuu.itch.io/mini-fishing-game-legacy-ver">Play the original</a></div>
+</div></section>
+
+<section class="band mf-sec"><div class="wrap">
+  <div class="mf-head"><span class="mf-num">02</span><h2>The original</h2></div>
+  <p class="mf-intro">I made the original in about a day for the 5 in 5 assignment: click fish to damage them, drag the dead ones to the net for money, and spend it on upgrades and TNT.</p>
+  <div class="two" style="align-items:center">
+    <div class="read">
+      <p>I made it because I'd been playing a lot of fishing games, and a fishing game needs many different fish, which made it a good chance to experiment with designs.</p>
+      <p>The part I'm proudest of is the TNT. One explosion clears every fish in its radius, and it's the most satisfying moment in the game.</p>
+    </div>
+    <img src="img/fish-drop.jpg" alt="The original game: TNT dropping into a crowded tank" loading="lazy" style="width:100%;border-radius:10px;border:1px solid var(--line)">
+  </div>
+  <img src="img/fish-lineup.jpg" alt="Lineup of the original hand-drawn fish, TNT and net" loading="lazy" style="display:block;width:100%;margin-top:20px;border-radius:8px;border:1px solid var(--line);background:#fff">
+</div></section>
+<section class="band mf-sec"><div class="wrap">
+  <div class="mf-head"><span class="mf-num">03</span><h2>Why rebuild</h2></div>
+  <p class="mf-intro">After replaying the original, I wrote down what wore me out as a player and turned each one into a goal for the rebuild.</p>
+  <ul class="goals" id="goals"></ul>
+</div></section>
+<section class="band mf-sec"><div class="wrap">
+  <div class="mf-head"><span class="mf-num">04</span><h2>What changed</h2></div>
+  <p class="mf-intro">Each change, with the original on the left and the rebuild on the right.</p>
+  <div class="ba" id="ba"></div>
+</div></section>
+<section class="band mf-sec"><div class="wrap">
+  <div class="mf-head"><span class="mf-num">05</span><h2>What's new</h2></div>
+  <p class="mf-intro">Systems the original didn't have, built to give the clicking a goal.</p>
+  <div class="newgrid">
+    <figure><img src="img/fish-new/collection.jpg" alt="Collection screen with fish silhouettes" loading="lazy"><figcaption><b>Collections.</b> Catch every fish in a rarity to complete it. Fish you haven't caught show as silhouettes.</figcaption></figure>
+    <figure><img src="img/fish-new/control-room-linmo-ouye.jpg" alt="The control room with Linmo and Ou Ye" loading="lazy"><figcaption><b>Control room.</b> Linmo, the ship's hologram AI, sells slots, TNT and the boss bait. Ou Ye crafts weapons from money and fish materials.</figcaption></figure>
+    <figure><img src="img/fish-new/ouye-shop.jpg" alt="Ou Ye's weapon shop" loading="lazy"><figcaption><b>Crafting.</b> Uncommon fish drop Fish Eyes and rare fish drop Pearls, which go into stronger weapons.</figcaption></figure>
+    <figure><img src="img/fish-new/boss-fight.jpg" alt="Boss fight against the marbled eel" loading="lazy"><figcaption><b>Boss fight.</b> Finish every collection and buy bait from Linmo to summon the marbled eel, then take it down before the timer runs out.</figcaption></figure>
+  </div>
+</div></section>
+<section class="band mf-sec"><div class="wrap">
+  <div class="mf-head"><span class="mf-num">06</span><h2>Art</h2></div>
+  <p class="mf-intro">Everything in the rebuild is my own pixel art, drawn in Aseprite at 240×135 and exported at 10×.</p>
+  <div class="artset" id="fishart"></div>
+  <details class="more"><summary>Show all art ▾</summary><div class="artset" id="fishart-more"></div></details>
+</div></section>
+<section class="band mf-sec"><div class="wrap">
+  <div class="mf-head"><span class="mf-num">07</span><h2>Process and decisions</h2></div>
+  
+  <div class="read">
+    <p>In the rebuild the TNT becomes a skill on a cooldown, so it stays special instead of turning into the whole late game.</p>
+    <p>Coding isn't my strongest skill, so the new weapons and fish are set up as data I can tune in the Unity editor instead of in code.</p>
+  </div>
+</div></section>
+<section class="band mf-sec"><div class="wrap">
+  <div class="mf-head"><span class="mf-num">08</span><h2>Result and reflection</h2></div>
+  
+  <div class="read">
+    <p>Putting the original next to the rebuild, I'm happy with how far the project came and how much depth it has now. A one-day clicker turned into a game with weapons you click, hold or charge, collections, crafting and a boss fight. I'm also proud of the pixel art: 15 fish, the boss, both rooms, the crew and the UI, all drawn at one pixel scale.</p>
+    <p>The hardest part was planning ahead: deciding how much I could build in two weeks, and what to cut to keep the workload manageable without losing the feel I wanted. The second swim frame, the story and most of the crew, and weapon upgrades all went, so the time could go into the systems that change how the game plays.</p>
+    <p>Playtesting my own build changed a lot. The dead fish physics went through a few versions before settling on floating up with a free spin, the TNT stopped in the middle of the screen until it sank and exploded around mid-depth on its own, and the UI moved several times until everything was easy to read and nothing overlapped.</p>
+    <p>I think the plan was good, so with more time I'd build the rest of it: weapon upgrades, the story and crew, and more animation. Realistically I'd focus on the mechanics first, and not add more progression like Biome 2 before the existing issues are fixed.</p>
+  </div>
+  </div>
+  <div class="btns" style="margin-top:8px"><a class="btn" href="https://kutaruuu.itch.io/mini-fishing-game">Play the rebuild</a><a class="btn ghost" href="https://kutaruuu.itch.io/mini-fishing-game-legacy-ver">Play the original</a></div>
+</div></section>
+<section class="band mf-sec"><div class="wrap">
+  <div class="mf-head"><span class="mf-num">09</span><h2>What's next</h2></div>
+  <p class="mf-intro">The prototype is Biome 1 of a planned ten-biome game. I designed more than I could build in two weeks, so these parts were written up and then cut to keep the prototype focused.</p>
   <ul class="cut">
     <li><b>Weapon upgrades</b><span>Each weapon can be upgraded to reach higher levels. In the prototype every weapon stays at a fixed level.</span></li>
     <li><b>Materials as upgrade gates</b><span>Uncommon fish drop the materials needed to upgrade weapons past Lv.5, and rare fish the ones needed past Lv.9. An upgrade can mix several types of materials, and this includes the TNT upgrades. Drops would come in random amounts, like 1 to 3.</span></li>
@@ -344,16 +389,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
     <li><b>Story</b><span>The story was cut from the prototype. The player is Captain 吳濤 Wu Tao of the submarine 夸父 Kuafu, in a world drawn from Chinese and Taiwanese folklore, and the final bosses are Hou Yi and Chang'e, reimagined as eldritch thieves of the sun and moon.</span></li>
     <li><b>Ten biomes</b><span>Every biome would have its own Common, Uncommon and Rare fish, its own collections and its own timed boss fight.</span></li>
   </ul>
-</div></section>
-
-<section class="band" style="padding-top:0"><div class="wrap two">
-  <div class="read"><h2>Career relevance</h2><p>I want to work as a game designer. This project shows the full loop of that job on a small scale: spotting what feels bad in play, deciding why, and changing the systems and art to fix it.</p></div>
-  <div class="read"><h2>Reflection</h2>
-    <p>Putting the original next to the rebuild, I'm happy with how far the project came and how much depth it has now. A one-day clicker turned into a game with weapons you click, hold or charge, collections, crafting and a boss fight. I'm also proud of the pixel art: 15 fish, the boss, both rooms, the crew and the UI, all drawn at one pixel scale.</p>
-    <p>The hardest part was planning ahead: deciding how much I could build in two weeks, and what to cut to keep the workload manageable without losing the feel I wanted. The second swim frame, the story and most of the crew, and weapon upgrades all went, so the time could go into the systems that change how the game plays.</p>
-    <p>Playtesting my own build changed a lot. The dead fish physics went through a few versions before settling on floating up with a free spin, the TNT stopped in the middle of the screen until it sank and exploded around mid-depth on its own, and the UI moved several times until everything was easy to read and nothing overlapped.</p>
-    <p>I think the plan was good, so with more time I'd build the rest of it: weapon upgrades, the story and crew, and more animation. Realistically I'd focus on the mechanics first, and not add more progression like Biome 2 before the existing issues are fixed.</p>
-  </div>
+  <div class="read" style="margin-top:40px"><h3>Career relevance</h3><p>I want to work as a game designer. This project shows the full loop of that job on a small scale: spotting what feels bad in play, deciding why, and changing the systems and art to fix it.</p></div>
 </div></section>
 <footer class="band" style="padding-block:24px"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between">
   <a href="#games">← Back to games</a>
@@ -644,7 +680,9 @@ const pxTile=([f,label,W,H,l,t,r,b],ar)=>{const bw=r-l,bh=b-t;
  const sx=bw>=W?0:l/(W-bw)*100, sy=bh>=H?0:t/(H-bh)*100;
  const [aw,ah]=ar.split('/').map(Number), fit=bw/bh>=aw/ah?'width:100%':'height:100%;width:auto';
  return `<figure><div class="box"><div class="px" role="img" aria-label="${label}" style="${fit};aspect-ratio:${bw}/${bh};background-image:url(${FA}${f}.png);background-size:${W/bw*100}% ${H/bh*100}%;background-position:${sx}% ${sy}%"></div></div><figcaption>${label}</figcaption></figure>`};
-document.getElementById('fishart').innerHTML=artSets.map(([h,n,ar,items])=>`<div><h3>${h}</h3><div class="artgrid" style="--n:${n};--ar:${ar}">${items.map(i=>pxTile(i,ar)).join('')}</div></div>`).join('');
+const artHTML=sets=>sets.map(([h,n,ar,items])=>`<div><h3>${h}</h3><div class="artgrid" style="--n:${n};--ar:${ar}">${items.map(i=>pxTile(i,ar)).join('')}</div></div>`).join('');
+document.getElementById('fishart').innerHTML=artHTML(artSets.slice(0,4));
+document.getElementById('fishart-more').innerHTML=artHTML(artSets.slice(4));
 
 document.getElementById('ba').innerHTML=ba.map(([t,img,img2,b,a,w])=>`<div><div class="pair"><figure><img src="img/${img}" alt="Original: ${t}" loading="lazy"><figcaption>Before</figcaption></figure><figure class="after"><img src="img/${img2}" alt="Rebuild: ${t}" loading="lazy"><figcaption>After</figcaption></figure></div><div class="callout"><h3>${t}</h3><p><b>What changed.</b> ${b} Now: ${a}</p><p><b>Why.</b> ${w}</p></div></div>`).join('');
 
