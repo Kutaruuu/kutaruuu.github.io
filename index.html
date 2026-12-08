@@ -245,7 +245,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
     <div><dt>Date</dt><dd>Sep 2026, rebuilt Dec 2026</dd></div>
   </dl>
   <div class="btns"><a class="btn" href="https://kutaruuu.itch.io/mini-fishing-game-legacy-ver">Play the original</a><a class="btn ghost" href="https://kutaruuu.itch.io/">New version (coming)</a></div>
-  <div class="vid"><img src="img/fish-late.jpg" alt="Late game: the tank full of fish and money over $2,000"><span>Gameplay video goes here</span></div>
+  <div class="vid"><img src="img/fish-new/title.jpg" alt="The rebuild's title screen over the fish tank"><span>Gameplay video goes here</span></div>
 </div></section>
 
 <style>
@@ -276,6 +276,24 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 <section class="band" style="padding-top:0"><div class="wrap">
   <div class="read"><h2>Before and after</h2><p>Each change, with the original on the left and the rebuild on the right.</p></div>
   <div class="ba" id="ba"></div>
+</div></section>
+
+<style>
+.newgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.newgrid figure{margin:0}
+.newgrid img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.newgrid figcaption{margin-top:8px;color:var(--soft);font-size:15px}
+.newgrid figcaption b{color:var(--ink);font-weight:600}
+@media(max-width:700px){.newgrid{grid-template-columns:1fr}}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="read"><h2>New in the rebuild</h2><p>Systems the original didn't have, built to give the clicking a goal.</p></div>
+  <div class="newgrid">
+    <figure><img src="img/fish-new/collection.jpg" alt="Collection screen with fish silhouettes" loading="lazy"><figcaption><b>Collections.</b> Catch every fish in a rarity to complete it. Fish you haven't caught show as silhouettes.</figcaption></figure>
+    <figure><img src="img/fish-new/control-room-linmo-ouye.jpg" alt="The control room with Linmo and Ou Ye" loading="lazy"><figcaption><b>Control room.</b> Linmo, the ship's hologram AI, sells slots, TNT and the boss bait. Ou Ye crafts weapons from money and fish materials.</figcaption></figure>
+    <figure><img src="img/fish-new/ouye-shop.jpg" alt="Ou Ye's weapon shop" loading="lazy"><figcaption><b>Crafting.</b> Uncommon fish drop Fish Eyes and rare fish drop Pearls, which go into stronger weapons.</figcaption></figure>
+    <figure><img src="img/fish-new/boss-fight.jpg" alt="Boss fight against the marbled eel" loading="lazy"><figcaption><b>Boss fight.</b> Finish every collection and buy bait from Linmo to summon the marbled eel, then take it down before the timer runs out.</figcaption></figure>
+  </div>
 </div></section>
 
 <style>
@@ -532,7 +550,7 @@ const folders={
   {name:'Adobe Photoshop',wide:true,items:[['bg1.jpg','Red sky over water','Background art'],['bg2.jpg','Toy shelf','Background art'],['bg3.jpg','Dark ruins','Background art']]},
   {name:'Traditional drawing',items:[['skull.jpg','Skull','Pencil and colored pencil'],['csm.jpg','Character sketch','Ink'],['mashup.jpg','Character mash-up','Pencil'],['persp1.jpg','Perspective drawing 1','Pencil'],['persp2.jpg','Perspective drawing 2','Pencil'],['persp3.jpg','Perspective drawing 3','Pencil']]}]}};
 const games=[
- ['#mini-fishing-game','cover-fishing.png;background-size:115%;background-position:100% 30%','Mini Fishing Game','Clicker · Unity · Solo','Click fish, drag them to the net, blow up the tank with TNT. Rebuilt with new weapons.','fish-first.jpg,fish-puffer.jpg,fish-tnt.jpg,fish-late.jpg','Sep 2026, rebuilt Dec 2026'],
+ ['#mini-fishing-game','cover-fishing.png;background-size:115%;background-position:100% 30%','Mini Fishing Game','Clicker · Unity · Solo','Click fish, drag them to the net, blow up the tank with TNT. Rebuilt with new weapons.','fish-new/fish-tank.jpg,fish-new/weapon-gallery-tooltip.jpg,fish-new/tnt-explosion.jpg,fish-new/boss-fight.jpg','Sep 2026, rebuilt Dec 2026'],
  ['#abyss-hunt','abyss/cover.jpg;background-position:82% 50%','Abyss Hunt','Hunting · Unity · Solo','Hunt leviathans in deeper, darker water with a Dead by Daylight–style skill check.','abyss/shot1.jpg,abyss/shot3.jpg,abyss/shot2.jpg,abyss/shot4.jpg','Nov – Dec 2026'],
  ['#mimic-adventure','cover-mimic.png;background-size:124%;background-position:50% 0%','Mimic Adventure','Platformer · Unity · Solo','A mimic chest explores a crystal cave. Animated from sketch to Unity.','mimic/img/shot_02_jump_toward_worm.jpg,mimic/img/shot_04_glide.jpg,mimic/img/shot_03_item_box_burst.jpg,mimic/img/shot_06_worm_stomp.jpg','Sep – Nov 2026'],
  ['#bone','cover-bone.png','Bone (Demo)','Platformer · Unity · Solo','A skull wakes up in a dark world made of bones and has to escape.','bone/ss1.jpg,bone/ss2.jpg,bone/ss3.jpg','Jan – Feb 2026'],
@@ -560,15 +578,15 @@ const goals=[
  ['Less clicking','Weapons you click, hold or charge, so your hand isn\'t doing the same thing for an hour.'],
  ['TNT stays special','A skill on a cooldown instead of something you buy and spam.'],
  ['Clean catching','Dead fish stop piling onto live ones, and the net is easier to use.'],
- ['Fish with more life','New pixel-art fish with more animation frames.']];
+ ['Fish with more life','15 new pixel-art fish that each swim their own way and panic when hit.']];
 document.getElementById('goals').innerHTML=goals.map(([t,d])=>`<li><b>${t}</b><span>${d}</span></li>`).join('');
 
 const ba=[
- ['Weapons and controls','fish-first.jpg','Every attack was a single click, so a long session meant thousands of clicks.','Weapons with click, hold and charge controls, switched with keys 1 to 4.','Changing how you attack changes how the game feels in your hand, and it cuts down on fatigue.'],
- ['TNT','fish-tnt.jpg','TNT was bought with money, so the late game turned into buying and dropping TNT over and over.','TNT becomes a skill with a cooldown.','The explosion was the best moment in the game; a cooldown keeps it a highlight instead of the only strategy.'],
- ['Catching','fish-puffer.jpg','Dead fish piled on top of live ones, and dragging them to the net got annoying.','Dead fish no longer block live fish, and selling them takes less dragging.','Removing friction keeps the focus on the fun part: taking fish down.'],
- ['Fish art','fish-late.jpg','Hand-drawn fish with few animation frames.','Redrawn as pixel art with more frames.','Pixel art lets me animate more fish in the time I have, in a style that matches my other games.']];
-document.getElementById('ba').innerHTML=ba.map(([t,img,b,a,w])=>`<div><div class="pair"><figure><img src="img/${img}" alt="Original: ${t}" loading="lazy"><figcaption>Before</figcaption></figure><figure class="after"><div class="todo">New build screenshot</div><figcaption>After</figcaption></figure></div><div class="callout"><h3>${t}</h3><p><b>What changed.</b> ${b} Now: ${a}</p><p><b>Why.</b> ${w}</p></div></div>`).join('');
+ ['Weapons and controls','fish-first.jpg','fish-new/weapon-gallery-tooltip.jpg','Every attack was a single click, so a long session meant thousands of clicks.','five weapons you click, hold or charge, crafted at Ou Ye and dragged into three slots from the weapon gallery.','Changing how you attack changes how the game feels in your hand, and it cuts down on fatigue.'],
+ ['TNT','fish-tnt.jpg','fish-new/tnt-explosion.jpg','TNT was bought with money, so the late game turned into buying and dropping TNT over and over.','TNT is a skill on a cooldown, unlocked from Linmo after the first collection and upgraded from Lv3 to Lv9.','The explosion was the best moment in the game; a cooldown keeps it a highlight instead of the only strategy.'],
+ ['Catching','fish-puffer.jpg','fish-new/late-game-tank.jpg','Dead fish piled on top of live ones, and dragging them to the net got annoying.','dead fish float up out of the way, and an advanced net from Linmo lets one right-click collect them.','Removing friction keeps the focus on the fun part: taking fish down.'],
+ ['Fish art','fish-late.jpg','fish-new/fish-tank.jpg','Hand-drawn fish in a mix of styles and sizes.','15 pixel-art fish in three rarities, drawn at the same pixel size as the tank, each with its own swimming style.','One consistent pixel style makes the tank read clearly, and lets me draw many fish in the time I have.']];
+document.getElementById('ba').innerHTML=ba.map(([t,img,img2,b,a,w])=>`<div><div class="pair"><figure><img src="img/${img}" alt="Original: ${t}" loading="lazy"><figcaption>Before</figcaption></figure><figure class="after"><img src="img/${img2}" alt="Rebuild: ${t}" loading="lazy"><figcaption>After</figcaption></figure></div><div class="callout"><h3>${t}</h3><p><b>What changed.</b> ${b} Now: ${a}</p><p><b>Why.</b> ${w}</p></div></div>`).join('');
 
 const views=[...document.querySelectorAll('.view')];
 const show=()=>{let id=location.hash.slice(1);if(id.startsWith('art-')&&folders[id.slice(4)]){if(curFolder!==id.slice(4)){curFolder=id.slice(4);curCat='All'}renderFolder();id='art-folder'}const v=views.find(x=>x.id===id&&x.id!=='art-folder'||(id==='art-folder'&&x.id==='art-folder'))||views[0];views.forEach(x=>x.hidden=x!==v);document.querySelectorAll('.nav a[data-v]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===(['mini-fishing-game','mimic-adventure','bone','backroom','negative-space','abyss-hunt','level-design','art-pipeline'].includes(v.id)?'games':v.id==='art-folder'?'art':v.id)));window.scrollTo(0,0)};
