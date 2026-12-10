@@ -308,7 +308,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
   <h1>Mini Fishing Game</h1>
   <p class="lead">A small clicker set in a fish tank, made in about a day, then rebuilt to fix what made it tiring to play.</p>
   <p class="lead" style="font-size:17px">Take down fish with your weapons, drag them into the net for money, craft stronger weapons, and complete every collection to summon the boss.</p>
-  <div class="vid"><video src="img/fish-new/comparison.mp4" poster="img/fish-new/title.jpg" controls preload="metadata" playsinline style="display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000"></video></div>
+  <div class="vid"><video id="mfVideo" src="img/fish-new/comparison.mp4" poster="img/fish-new/title.jpg" controls muted preload="metadata" playsinline style="display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000"></video></div>
   <dl class="info">
     <div><dt>Role</dt><dd>Solo: design, art</dd></div>
     <div><dt>Engine</dt><dd>Unity 6, 2D URP</dd></div>
@@ -689,6 +689,7 @@ document.getElementById('ba').innerHTML=ba.map(([t,img,img2,b,a,w])=>`<div><div 
 const views=[...document.querySelectorAll('.view')];
 const show=()=>{let id=location.hash.slice(1);if(id.startsWith('art-')&&folders[id.slice(4)]){if(curFolder!==id.slice(4)){curFolder=id.slice(4);curCat='All'}renderFolder();id='art-folder'}const v=views.find(x=>x.id===id&&x.id!=='art-folder'||(id==='art-folder'&&x.id==='art-folder'))||views[0];views.forEach(x=>x.hidden=x!==v);document.querySelectorAll('.nav a[data-v]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===(['mini-fishing-game','mimic-adventure','bone','backroom','negative-space','abyss-hunt','level-design','art-pipeline'].includes(v.id)?'games':v.id==='art-folder'?'art':v.id)));window.scrollTo(0,0)};
 window.addEventListener('hashchange',show);show();
+{const mv=document.getElementById('mfVideo');const sync=()=>{if(!mv)return;if(location.hash==='#mini-fishing-game'){const p=mv.play();if(p&&p.catch)p.catch(()=>{})}else if(!mv.paused)mv.pause()};window.addEventListener('hashchange',sync);sync()}
 document.querySelectorAll('[data-jump]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(location.hash&&location.hash!=='#home'){location.hash='home'}setTimeout(()=>document.getElementById(a.dataset.jump).scrollIntoView(),30)}));
 
 const pop=document.getElementById('pop');
